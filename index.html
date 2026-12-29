@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0E0F11">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"BSD";src:url(big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"BST";src:url(big-shoulders-text-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -24,6 +25,7 @@
   --card:#17191D; --rule:#F2F2F0; --hair:rgba(242,242,240,.16);
   --term-bg:#15171B; --term-bd:#3A3D44; --term-tx:#E6E4DE; --term-br:#5E6168;
   --wave:#F5C400;
+  --largo:46rem;
   color-scheme:dark;
   --disp:"BSD",Impact,"Arial Narrow",sans-serif;
   --text:"BST","Arial Narrow",Arial,sans-serif;
@@ -38,21 +40,59 @@ a:hover{background:var(--giallo);color:#121212}
 a:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
 strong,b{font-weight:800}
 p{margin:0 0 1rem}
-.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+.wrap{max-width:var(--largo);margin:0 auto;padding:0 1rem}
 
-/* testata */
-header.top{padding:1.25rem 0 0}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.logo{width:11rem;height:auto;color:var(--ink);display:block}
+/* testata: scritta, barra e linea di tensione */
+::selection{background:var(--giallo);color:#121212}
+header.top{display:flow-root;position:relative;overflow-x:clip;--lato:max(1rem,calc((100% - var(--largo))/2 + 1rem))}
+.bar>a{position:relative;display:block;width:11.4rem;margin:5rem 0 0}
+.word{display:block;width:100%;height:auto;color:var(--ink)}
+.logo{height:auto;color:var(--ink);display:block}
 .logo .w{color:var(--wave)}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.4rem 1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
-nav a{text-decoration:none;border-bottom:2px solid transparent}
-nav a:hover{border-color:currentColor}
-.hero{padding:3rem 0 1rem}
-.hero h1{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(3rem,13vw,6.2rem);line-height:.88;margin:0 0 1.25rem;letter-spacing:.025em}
-.hero p{font-size:1.4rem;max-width:36rem}
-.hero h1 .hl{display:inline-block;margin-top:.1em;padding:.06em .14em 0}
-.voices{font-size:1.1rem!important;color:var(--soft)}
+.top nav{position:fixed;z-index:10;top:0;left:0;right:0;height:3.25rem;border-bottom:2px solid var(--hair);background:var(--bg)}
+.top nav ul{list-style:none;margin:0;padding:0 var(--lato);height:100%;display:flex;overflow-x:auto;scrollbar-width:none;font-weight:800;font-size:1.08rem;letter-spacing:.01em}
+.top nav ul::-webkit-scrollbar{display:none}
+.top nav li{flex:none;display:flex}
+.top nav a{display:flex;align-items:center;padding:0 .7rem;text-decoration:none}
+.top nav a:focus-visible{outline-offset:-3px}
+/* «Fonti dei post» non scorre via: è quello che cerca chi arriva dal link in bio */
+.top nav li:first-child{position:sticky;left:calc(var(--lato)*-1);z-index:1;margin-left:calc(var(--lato)*-1);padding-left:var(--lato);background:var(--bg)}
+.top nav li:first-child a{background:var(--ink);color:#121212;margin:.15rem .35rem .15rem 0;padding:0 .8rem;box-shadow:inset 0 0 0 2px var(--ink)}
+/* sezione corrente: box pieno, del colore del filone */
+.top nav li+li a{margin:.15rem 0}
+.top nav [aria-current]{background:var(--giallo);color:#121212}
+.top nav [href="#accumuli"][aria-current]{background:var(--blu);color:#fff}
+.top nav [href="#biometano"][aria-current]{background:var(--arancio)}
+.top nav [href="#documenti"][aria-current]{background:var(--ink)}
+.top nav .altrove li:first-child a{background:var(--bg);color:var(--ink)}
+@media (hover:hover){.top nav a:not([aria-current]):hover,.top nav li:first-child a:hover{background:#262930;color:var(--ink)}}
+html{scroll-padding-top:3.25rem}
+html.lenis{height:auto;scroll-behavior:auto}
+section.blk{scroll-margin-top:-1.4rem}
+h3[id]{scroll-margin-top:1.4rem}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+
+/* l'onda del logo, disegnata una volta all'arrivo. Senza animazione è già intera */
+.line{display:block;width:100%;height:auto;margin-top:-1.75rem;overflow:visible;pointer-events:none}
+.line path{fill:none;stroke:var(--wave);stroke-width:15;stroke-linejoin:round;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .line path{stroke-dasharray:1 1;animation:tensione 1.5s both}
+}
+@keyframes tensione{
+  0%{stroke-dashoffset:var(--da);animation-timing-function:cubic-bezier(.3,.1,.7,1)}
+  52%{stroke-dashoffset:var(--prima);animation-timing-function:cubic-bezier(.5,0,.2,1)}
+  70%{stroke-dashoffset:var(--dopo);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  99.9%{stroke-dashoffset:var(--a)}
+  100%{stroke-dashoffset:0}
+}
+.line{--da:.6362;--prima:.4844;--dopo:.4110;--a:.3465}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{padding:.9rem 0 1rem}
+.hero h1{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(3.4rem,18.6vw,6.2rem);line-height:.86;margin:0 0 1.3rem;letter-spacing:.01em}
+.hero h1 .hl{display:inline-block;margin-top:.16em;padding:.06em .14em 0}
+.hero p{font-size:1.28rem;line-height:1.36;max-width:36rem;margin-bottom:.6rem;text-wrap:pretty}
+.hero .voices{font-size:1.08rem;color:var(--soft)}
 
 /* elementi del sistema */
 .tag{display:inline-block;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;background:#fff;color:#121212;border:2px solid #121212;padding:.15rem .5rem;margin:0 .4rem .4rem 0}
@@ -66,15 +106,13 @@ h2.box{display:inline-block;font-family:var(--disp);font-weight:800;text-transfo
 h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:.95;margin:2.4rem 0 .8rem;letter-spacing:.025em}
 section.blk{padding:3.5rem 0 1rem;border-top:2px solid var(--rule);margin-top:2.5rem}
 .src{font-family:var(--mono);font-size:.78rem;line-height:1.45;color:var(--faint);border-top:2px solid var(--rule);padding-top:.6rem;margin-top:1.25rem}
-.small{font-size:1.05rem;color:var(--soft)}
+.small{font-size:1.05rem;color:var(--soft);text-wrap:pretty}
 
 /* filoni */
-.filoni{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.5rem 0 0}
-.filoni div{border:2px solid var(--rule);padding:.6rem .7rem .7rem;background:var(--card)}
-.filoni b{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.35rem;line-height:.95;margin-top:.35rem}
-.filoni span{font-size:1rem;color:var(--soft)}
-.sw{display:block;height:.6rem;border:2px solid #121212}
-@media (max-width:34rem){.filoni{grid-template-columns:1fr}}
+.filoni{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.4rem 0 0;max-width:36rem}
+.filoni b{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.22rem;line-height:.95;margin-top:.5rem}
+.filoni span{display:block;font-size:1rem;line-height:1.2;color:var(--soft);margin-top:.15rem}
+.filoni .sw{height:.5rem;margin:0}
 
 /* scadenza */
 .deadline{background:var(--giallo);color:#121212;border:2px solid #121212;padding:1.25rem 1.25rem 1rem;margin:1.5rem 0;box-shadow:6px 6px 0 var(--rule)}
@@ -115,24 +153,49 @@ section.blk{padding:3.5rem 0 1rem;border-top:2px solid var(--rule);margin-top:2.
 .letter .ph{background:var(--giallo);padding:0 .15em}
 .note{border-left:6px solid var(--giallo);padding:.2rem 0 .2rem .9rem;margin:1rem 0;font-size:1.12rem}
 
-/* iter Pozzaglio */
-.iter{list-style:none;counter-reset:i;margin:0;padding:0}
-.iter li{counter-increment:i;position:relative;padding:1rem 0 1rem 3rem;border-top:2px solid var(--rule)}
-.iter li:last-child{border-bottom:2px solid var(--rule)}
-.iter li::before{content:counter(i);position:absolute;left:0;top:1rem;font-family:var(--mono);font-size:.9rem}
-.iter p{color:var(--soft);margin:.35rem 0 0;font-size:1.12rem}
-.here{display:inline-block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1rem;background:var(--giallo);color:#121212;padding:.1rem .45rem;transform:rotate(-3deg);margin:.35rem 0 .1rem}
+/* iter Pozzaglio: linea del tempo. Così com'è scritta qui è già accesa; .anima la spegne e la riaccende scorrendo */
+.iter{list-style:none;counter-reset:i;margin:1.8rem 0 0;padding:0;--rail:2.6rem;--gap:1rem}
+.iter li{counter-increment:i;position:relative;padding:0 0 2.4rem calc(var(--rail) + var(--gap))}
+.iter li::before,.fatto::after,.tappa::before{box-sizing:border-box}
+.iter li::before{content:counter(i);position:absolute;z-index:3;left:0;top:0;width:var(--rail);height:var(--rail);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.7rem;line-height:1;padding-top:.08em;background:var(--bg);color:var(--faint);border:2px solid var(--term-br)}
+.iter li::after{content:"";position:absolute;left:calc(var(--rail)/2 - 2px);top:0;bottom:0;border-left:4px dotted var(--term-br)}
+.iter li:last-child{padding-bottom:0}
+.iter li:last-child::after{display:none}
+.iter .ora::before{background:var(--giallo);color:#121212;border-color:var(--giallo)}
+.iter strong{display:block;font-family:var(--disp);text-transform:uppercase;font-size:1.85rem;line-height:.95;letter-spacing:.02em;padding-top:.2rem;color:var(--faint);text-wrap:balance}
+.iter .ora strong{color:var(--ink)}
+.iter p{margin:.6rem 0 0;color:var(--soft);font-size:1.15rem;line-height:1.36}
+.fatto{position:relative;padding-bottom:4.4rem;--centro:calc(var(--gap)*-1 - var(--rail)/2)}
+.filo{position:absolute;z-index:1;left:calc(var(--centro) - 4px);top:0;bottom:1.4rem;width:8px;border-radius:4px;background:var(--giallo);transform-origin:50% 0}
+.fatto::after{content:"";position:absolute;z-index:2;left:calc(var(--centro) - 1.1rem);bottom:.3rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--giallo);border:5px solid var(--bg);outline:3px solid var(--giallo)}
+.premessa,.tappa{display:block;padding-bottom:.9rem}
+.tappa{position:relative;color:var(--ink)}
+.tappa::before{content:"";position:absolute;z-index:2;left:calc(var(--centro) - .8rem);top:0;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--giallo);border:4px solid var(--bg)}
+.here{position:absolute;left:0;bottom:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:2.1rem;line-height:1;padding:.14em .35em .06em;background:var(--giallo);color:#121212;box-shadow:inset 0 0 0 3px var(--giallo);transform:rotate(-3deg);transform-origin:0 50%}
+.iter .attesa{margin-top:1.3rem;color:var(--ink);font-size:1.45rem;line-height:1.34}
+.anima .tappa,.anima .tappa::before,.anima .here,.anima .fatto::after{transition:color .3s,background-color .3s}
+.anima .tappa:not(.accesa){color:var(--faint)}
+.anima .tappa:not(.accesa)::before{background:var(--term-br)}
+.anima .fatto:not(.arrivata) .here{background:var(--bg);color:var(--giallo)}
+.anima .fatto:not(.arrivata)::after{background:var(--bg)}
 
-/* registro */
+/* aggiornamenti: data piena se è un fatto, solo contorno se è una verifica nostra */
+#pozzaglio h3{font-size:2.3rem}
 .log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:7.2rem 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--hair);font-size:1.12rem}
+.log li{padding:1.2rem 0 1.4rem;border-top:1px solid var(--hair);font-size:1.18rem;line-height:1.38}
 .log li:first-child{border-top:2px solid var(--rule)}
-.log li:last-child{border-bottom:2px solid var(--rule)}
-.log time{font-family:var(--mono);font-size:.8rem;color:var(--faint);padding-top:.25rem;text-transform:uppercase}
-.log .mine::before{content:"verifica";display:inline-block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border:1.5px solid currentColor;padding:0 .3rem;margin-right:.4rem;vertical-align:.12em}
-.log .where{display:block;font-family:var(--mono);font-size:.76rem;color:var(--faint);margin-top:.4rem;line-height:1.45}
-@media (max-width:30rem){.log li{grid-template-columns:1fr;gap:.2rem}}
-details.older summary{cursor:pointer;font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;padding:.9rem 0;border-bottom:2px solid var(--rule)}
+.log time{display:inline-block;margin-bottom:.6rem;padding:.16em .4em .1em;background:var(--giallo);color:#121212;box-shadow:inset 0 0 0 2px var(--giallo);font-family:var(--disp);font-weight:800;font-size:1.35rem;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.log li:has(.mine) time{background:var(--bg);color:var(--giallo)}
+.log .mine::before{content:"verifica";display:inline-block;font-family:var(--mono);font-size:.8rem;line-height:1.3;text-transform:uppercase;letter-spacing:.06em;border:2px solid currentColor;padding:.1rem .4rem 0;margin-right:.5rem;vertical-align:.1em}
+.log .where{display:block;font-family:var(--mono);font-size:.88rem;color:var(--faint);margin-top:.7rem;line-height:1.42;overflow-wrap:break-word}
+.log li:focus{outline:0}
+.altro,.older>summary{display:block;width:100%;min-height:56px;padding:1rem 3.4rem .9rem 1rem;border:2px solid var(--rule);border-radius:0;color:var(--ink);font:800 1.25rem/1.15 var(--text);text-align:left;cursor:pointer;
+  background:linear-gradient(currentColor 0 0) right 1.1rem center/20px 3px no-repeat,linear-gradient(currentColor 0 0) right calc(1.1rem + 8.5px) center/3px 20px no-repeat,var(--card)}
+.older>summary{list-style:none}
+.older>summary::-webkit-details-marker{display:none}
+.older[open]>summary{background:linear-gradient(currentColor 0 0) right 1.1rem center/20px 3px no-repeat,var(--card);margin-bottom:1.4rem}
+.altro:focus-visible,.older>summary:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+@media (hover:hover){.altro:hover,.older>summary:hover{background-color:#262930}}
 
 /* documenti */
 .doc{border:2px solid var(--rule);background:var(--card);padding:1rem 1.1rem;margin:0 0 .8rem}
@@ -150,22 +213,137 @@ details.older summary{cursor:pointer;font-family:var(--mono);font-size:.82rem;te
 footer{margin:4rem 0 0;padding:1.25rem 0 3rem;border-top:2px solid var(--rule);font-size:1rem;color:var(--soft)}
 footer .logo{width:7rem;margin-bottom:.8rem}
 
-/* adesso e fonti dei post */
-.now{list-style:none;margin:1.25rem 0 0;padding:0;border-top:2px solid var(--rule)}
-.now li{padding:1rem 0;border-bottom:1px solid var(--hair)}
-.now h3{margin:0 0 .3rem;font-size:1.5rem}
-.now p{margin:0;font-size:1.15rem;color:var(--soft)}
-.now .go{font-family:var(--mono);font-size:.85rem;font-weight:700;display:inline-block;margin-top:.45rem}
-.log b a{font-weight:800}
+/* a che punto siamo: quattro schede piene del colore del filone */
+#adesso,#post{border-top:0;margin-top:0;padding:3.6rem 0 0}
+/* titoli neutri: in queste due sezioni il giallo vuol dire solo data center */
+#adesso h2.box,#post h2.box{display:block;background:none;color:var(--ink);padding:0;margin:0 0 .5rem;font-size:clamp(2.6rem,12.2vw,4.4rem);line-height:.88;letter-spacing:.01em}
+#adesso .small{margin:0 0 1rem;color:var(--faint)}
+.now{list-style:none;margin:0 -1rem;padding:0;display:grid;gap:4px}
+.now li{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:end;column-gap:1rem;padding:1.15rem 1rem 1.05rem;background:var(--giallo);color:#121212;--testo:#121212;--fondo:var(--giallo)}
+.now .bess{background:var(--blu);color:#fff;--testo:#fff;--fondo:var(--blu)}
+.now .bio{background:var(--arancio);--fondo:var(--arancio)}
+.now h3{order:1;grid-column:1/-1;margin:0 0 .5rem;font-size:clamp(2.35rem,11.4vw,3.4rem);line-height:.88;letter-spacing:.01em}
+.now p{order:2;grid-column:1/-1;align-self:start;margin:0;font-size:1.2rem;line-height:1.32;text-wrap:pretty}
+.now .go{order:3;justify-self:start;margin-top:.9rem;font-family:var(--mono);font-size:.95rem;font-weight:700;line-height:1.3;white-space:nowrap}
+.now .tag{order:4;margin:0;background:none;color:inherit;border-color:currentColor;font-size:.74rem;letter-spacing:.04em;padding:.12rem .4rem 0}
+/* tutta la scheda porta alla sezione */
+.now .go::after{content:"";position:absolute;inset:0}
+.now .go:hover{background:none;color:inherit}
+.now .go:focus-visible{outline:0}
+.now .go:focus-visible::after{outline:3px solid var(--testo);outline-offset:-8px}
+@media (hover:hover){.now li:hover .go{background:var(--testo);color:var(--fondo);text-decoration-color:transparent;box-shadow:0 0 0 .3rem var(--testo)}}
+@media (max-width:380px){.now .go{font-size:.86rem}.now .tag{font-size:.68rem}.now li{column-gap:.5rem}}
+@media (min-width:40rem){.now{grid-template-columns:1fr 1fr}.now h3{font-size:2.9rem}.now .go{font-size:.88rem}.now .tag{font-size:.7rem}.now li{column-gap:.5rem}}
+
+/* fonti dei post */
+#post>p{font-size:1.28rem;line-height:1.36;margin-bottom:1.2rem;text-wrap:pretty}
+.filtri{display:flex;gap:6px;margin:0 0 1rem}
+.filtri button{flex:1 1 auto;min-height:46px;padding:0 .3rem;font:800 1.12rem/1 var(--text);color:var(--ink);background:var(--bg);border:2px solid var(--c);border-radius:0;cursor:pointer;--c:var(--ink)}
+.filtri .dc{--c:var(--giallo)} .filtri .bess{--c:var(--blu)} .filtri .bio{--c:var(--arancio)}
+.filtri button[aria-pressed=true]{background:var(--c);color:#121212}
+.filtri .bess[aria-pressed=true]{color:#fff}
+.filtri button:focus-visible,.fonti summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;position:relative;z-index:1}
+.fonti{list-style:none;margin:0 -1rem;padding:0;display:grid;gap:4px}
+.fonti summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.6rem 1fr 1.25rem;gap:.9rem;align-items:center;padding-right:1rem;min-height:5rem;background:var(--card)}
+.fonti summary::-webkit-details-marker{display:none}
+.fonti time{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--giallo);color:#121212}
+.fonti .bess time{background:var(--blu);color:#fff}
+.fonti .bio time{background:var(--arancio)}
+.fonti time b{font-family:var(--disp);font-size:2.2rem;line-height:.9}
+.fonti time span{font-size:1rem;line-height:1.1}
+.fonti .t{padding:.75rem 0;font-weight:800;font-size:1.34rem;line-height:1.14;text-wrap:pretty}
+.pm{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:3}
+.fonti [open] .v{display:none}
+/* la voce aperta è un foglio bianco: quello che chi arriva sta cercando */
+.fonti [open]>summary{background:#fff;color:#121212}
+.atto{position:relative;background:#fff;color:#121212;padding:.35rem 1rem .6rem;font-family:var(--mono);font-size:1rem;line-height:1.38}
+.atto::before{content:"";display:block;border-top:2px solid #121212}
+.atto .lab{display:flex;align-items:center;min-height:46px;font-weight:700}
+.atto .f{display:block;padding:.55rem 0;border-top:1px solid rgba(18,18,18,.28);overflow-wrap:break-word}
+.atto .f:first-child{border-top:0;padding:.75rem 3.2rem .75rem 0}
+.atto .lab+.f{border-top:0;padding-top:0}
+.atto .f a{font-weight:700}
+.atto a:focus-visible{outline-color:#121212}
+.ig{position:absolute;top:.45rem;right:.35rem;display:grid;place-items:center;width:46px;height:46px}
+.ig svg{width:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.fonti details:not([open])>summary:hover{background:#262930}.filtri button[aria-pressed=false]:hover{background:#262930}}
+@media (max-width:350px){.filtri button{font-size:1rem;padding:0 .15rem}}
+@media (prefers-reduced-motion:no-preference){
+  .fonti{interpolate-size:allow-keywords}
+  .fonti details::details-content{block-size:0;overflow:clip;transition:block-size .28s cubic-bezier(.2,.7,.2,1),content-visibility .28s allow-discrete}
+  .fonti details[open]::details-content{block-size:auto}
+}
 h2.box.blu{background:var(--blu);color:#fff}
 h2.box.bio{background:var(--arancio)}
+
+/* schermi larghi: una griglia sola, testi in colonna a sinistra */
+@media (min-width:60rem){
+  :root{--largo:74rem}
+  main>section>*,footer>*{max-width:46rem}
+  h2.box{display:block;width:fit-content}
+  .bar>a{width:15rem;margin-top:5.6rem}
+  .top nav ul{font-size:1.15rem}
+  .top nav a{padding:0 1rem}
+  .top nav li:first-child a{padding:0 1.1rem;margin-right:.6rem}
+  .top nav li+li{margin-right:.2rem}
+  .line{height:clamp(9.5rem,25vh,17rem);width:auto;margin:-2.6rem auto 0;--da:.7272;--a:.2593}
+  .line path{stroke-width:13}
+  .hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:3rem;padding:1.6rem 0 2rem}
+  .hero h1{grid-row:1/-1;margin:0;font-size:clamp(5.2rem,min(10vw,15vh),8.6rem)}
+  .hero>:not(h1){grid-column:2}
+  .hero p{font-size:1.45rem}
+  .hero .voices{font-size:1.15rem}
+  .filoni{align-self:end;margin-top:1.5rem}
+  .filoni b{font-size:1.35rem}
+  #adesso,#post{display:grid;grid-template-columns:auto 1fr;align-items:end;padding-top:5rem}
+  #adesso h2.box,#post h2.box{margin:0;font-size:clamp(4.3rem,6.4vw,5.4rem)}
+  #post>p{grid-column:1/-1;grid-row:2;max-width:none;margin:.7rem 0 0;font-size:1.45rem}
+  .filtri{justify-self:end;margin:0}
+  .filtri button{padding:0 clamp(.7rem,1.3vw,1.1rem);font-size:1.2rem;white-space:nowrap}
+  #post .fonti{grid-column:1/-1;max-width:none;margin:1.4rem 0 0}
+  .fonti summary{grid-template-columns:7.5rem 1fr 1.5rem;gap:1.6rem;padding-right:1.6rem}
+  .fonti .t{font-size:1.7rem}
+  .atto{display:grid;grid-template-columns:7.5rem 1fr 46px;column-gap:1.6rem;padding:0 .85rem .9rem 0;font-size:1.08rem}
+  .atto::before{grid-column:2/-1;margin-right:.75rem}
+  .atto .lab{grid-column:1;grid-row:2;align-self:start;min-height:0;padding-top:.8rem;justify-content:center}
+  .atto .f{grid-column:2;padding:.7rem max(0px,100% - 46rem) .7rem 0}
+  .atto .f:first-child,.atto .lab+.f{grid-row:2;padding:.8rem max(0px,100% - 46rem) .7rem 0}
+  .ig{position:static;grid-column:3;grid-row:2}
+  /* titolo del passaggio a sinistra, linea in mezzo, tappe a destra */
+  #pozzaglio .iter{max-width:none;margin-top:2.4rem;--sin:23rem;--rail:3.2rem;--gap:1.8rem}
+  .iter li{padding-left:calc(var(--sin) + var(--rail) + var(--gap));padding-bottom:3rem;min-height:9rem}
+  .iter li::before{left:var(--sin);font-size:2.1rem}
+  .iter li::after{left:calc(var(--sin) + var(--rail)/2 - 2px)}
+  .iter strong{float:left;width:calc(var(--sin) - 2rem);margin-left:calc((var(--sin) + var(--rail) + var(--gap))*-1);font-size:2.3rem}
+  .iter li:not(.ora) p{margin-top:.3rem}
+  .iter p{max-width:40rem;font-size:1.25rem}
+  .iter .fatto p{margin-top:0;padding-top:.3rem}
+  .iter .attesa{font-size:1.7rem}
+  .here{font-size:2.6rem}
+  /* stessa griglia della linea del tempo: data a sinistra, testo dove stanno le tappe */
+  #pozzaglio h3{font-size:3rem;margin-top:4rem}
+  #pozzaglio>.log,#pozzaglio>.older,#altri-aggiornamenti{max-width:none}
+  .log li{display:grid;grid-template-columns:28rem minmax(0,40rem);padding:1.7rem 0 1.8rem;font-size:1.25rem}
+  .log time{justify-self:start;align-self:start;font-size:1.7rem;margin:0}
+  .log .where{font-size:.95rem}
+  .altro,.older>summary{font-size:1.4rem;padding:1.2rem 3.6rem 1.1rem 1.4rem}
+  #pozzaglio>.altro{max-width:none}
+  #adesso .small{justify-self:end;margin:0;font-size:1.2rem}
+  #adesso .now{grid-column:1/-1;max-width:none;margin:1.4rem 0 0;grid-template-columns:repeat(12,1fr)}
+  .now li{grid-column:span 5;padding:1.6rem 1.6rem 1.5rem;min-height:15.5rem}
+  .now li:first-child,.now li:last-child{grid-column:span 7}
+  .now h3{font-size:clamp(3.3rem,5vw,4.1rem);margin-bottom:.7rem}
+  .now p{font-size:1.4rem;max-width:34rem;text-wrap:balance}
+  .now .go{font-size:clamp(.92rem,1.2vw,1.05rem);margin-top:1.2rem}
+  .now .tag{font-size:clamp(.74rem,.95vw,.85rem)}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
 <div class="wrap bar">
-  <a href="#" aria-label="Sotto Tensione, inizio pagina" style="background:none"><svg class="logo" viewBox="-10 -10 815.08 272" role="img" aria-label="Sotto Tensione"><path d="M6 81 C 7 80, 12 77, 14 76 C 17 74, 20 73, 23 72 C 26 71, 28 70, 31 69 C 34 68, 37 68, 40 67 C 42 67, 45 67, 48 67 C 51 68, 54 68, 56 69 C 59 70, 62 71, 65 72 C 68 73, 70 75, 73 77 C 76 78, 79 80, 82 82 C 84 84, 87 86, 90 89 C 93 91, 96 93, 98 95 C 101 97, 104 99, 107 101 C 110 103, 112 105, 115 106 C 118 108, 121 109, 124 110 C 126 111, 129 111, 132 112 C 135 112, 138 112, 140 112 C 143 112, 146 111, 149 110 C 152 109, 154 108, 157 107 C 160 105, 163 103, 166 102 C 168 100, 171 98, 174 95 C 177 93, 180 91, 182 89 C 185 86, 188 84, 191 82 C 194 80, 196 77, 199 75 C 202 73, 205 72, 208 70 C 210 69, 213 67, 216 66 C 219 65, 222 65, 224 64 C 227 64, 230 64, 233 64 C 236 64, 238 65, 241 66 C 244 66, 247 68, 250 69 C 252 70, 255 72, 258 73 C 261 75, 264 77, 266 79 C 269 81, 272 83, 275 85 C 278 87, 280 89, 283 91 C 286 93, 289 95, 292 96 C 294 98, 297 100, 300 101 C 303 102, 306 103, 308 104 C 311 105, 314 106, 317 106 C 320 106, 322 106, 325 106 C 328 106, 331 106, 334 105 C 336 104, 339 103, 342 103 C 345 102, 348 100, 350 99 C 353 99, 356 97, 359 97 C 362 97, 364 98, 367 99 C 370 100, 373 103, 376 102 C 378 100, 381 98, 384 90 C 387 83, 390 67, 392 55 C 395 42, 398 22, 401 14 C 404 6, 406 3, 409 8 C 412 13, 415 30, 418 41 C 420 53, 423 70, 426 78 C 429 87, 432 90, 434 92 C 437 94, 440 90, 443 89 C 446 87, 448 85, 451 84 C 454 84, 457 84, 460 85 C 462 85, 465 86, 468 87 C 471 88, 474 90, 476 91 C 479 92, 482 93, 485 94 C 488 94, 490 95, 493 96 C 496 97, 499 97, 502 98 C 504 98, 507 99, 510 99 C 513 99, 516 99, 518 99 C 521 99, 524 99, 527 98 C 530 98, 532 98, 535 97 C 538 96, 541 96, 544 95 C 546 94, 549 93, 552 92 C 555 91, 558 90, 560 89 C 563 88, 566 86, 569 85 C 572 84, 574 83, 577 82 C 580 80, 583 79, 586 78 C 588 77, 593 76, 594 75" transform="translate(195.08203125,0)" fill="none" stroke="currentColor" class="w" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.00390625 -43.8779296875V-34.4150390625Q50.00390625 -32.671875 49.1572265625 -31.9248046875Q48.310546875 -31.177734375 46.2685546875 -31.177734375Q44.5751953125 -31.177734375 43.8779296875 -32.47265625Q41.736328125 -36.556640625 37.65234375 -38.22509765625Q33.568359375 -39.8935546875 27.29296875 -39.8935546875Q22.4619140625 -39.8935546875 19.74755859375 -38.17529296875Q17.033203125 -36.45703125 17.033203125 -33.369140625Q17.033203125 -31.775390625 18.05419921875 -30.779296875Q19.0751953125 -29.783203125 21.0673828125 -29.1357421875Q22.7109375 -28.587890625 24.87744140625 -28.2890625Q27.0439453125 -27.990234375 30.48046875 -27.6416015625Q35.3115234375 -27.09375 38.27490234375 -26.62060546875Q41.23828125 -26.1474609375 43.8779296875 -25.201171875Q47.8623046875 -23.7568359375 50.07861328125 -21.017578125Q52.294921875 -18.2783203125 52.294921875 -13.7958984375Q52.294921875 -9.3134765625 50.02880859375 -5.95166015625Q47.7626953125 -2.58984375 43.40478515625 -0.7470703125Q39.046875 1.095703125 32.970703125 1.095703125Q27.591796875 1.095703125 23.5078125 -0.3984375Q19.423828125 -1.892578125 16.3857421875 -4.9306640625V-2.1416015625Q16.3857421875 -0.3984375 15.5390625 0.3486328125Q14.6923828125 1.095703125 12.650390625 1.095703125Q10.6083984375 1.095703125 9.76171875 0.3486328125Q8.9150390625 -0.3984375 8.9150390625 -2.1416015625V-14.0947265625Q8.9150390625 -15.837890625 9.76171875 -16.5849609375Q10.6083984375 -17.33203125 12.650390625 -17.33203125Q13.6962890625 -17.33203125 14.2939453125 -16.85888671875Q14.8916015625 -16.3857421875 15.33984375 -15.2900390625Q17.1328125 -10.5087890625 21.31640625 -8.3173828125Q25.5 -6.1259765625 32.47265625 -6.1259765625Q38.25 -6.1259765625 41.337890625 -8.2177734375Q44.42578125 -10.3095703125 44.42578125 -13.7958984375Q44.42578125 -15.4892578125 43.330078125 -16.5849609375Q42.234375 -17.6806640625 40.1923828125 -18.3779296875Q38.44921875 -18.92578125 36.18310546875 -19.29931640625Q33.9169921875 -19.6728515625 30.4306640625 -20.021484375Q25.7490234375 -20.51953125 22.611328125 -21.0673828125Q19.4736328125 -21.615234375 16.833984375 -22.6611328125Q13.1982421875 -24.10546875 11.18115234375 -26.67041015625Q9.1640625 -29.2353515625 9.1640625 -33.369140625Q9.1640625 -37.7021484375 11.43017578125 -40.81494140625Q13.6962890625 -43.927734375 17.70556640625 -45.521484375Q21.71484375 -47.115234375 26.794921875 -47.115234375Q31.6259765625 -47.115234375 35.63525390625 -45.6708984375Q39.64453125 -44.2265625 42.533203125 -41.63671875V-43.8779296875Q42.533203125 -45.62109375 43.3798828125 -46.3681640625Q44.2265625 -47.115234375 46.2685546875 -47.115234375Q48.310546875 -47.115234375 49.1572265625 -46.3681640625Q50.00390625 -45.62109375 50.00390625 -43.8779296875Z M115.74609375 -23.009765625Q115.74609375 -16.0869140625 112.63330078125 -10.58349609375Q109.5205078125 -5.080078125 104.0419921875 -1.9921875Q98.5634765625 1.095703125 91.740234375 1.095703125Q84.9169921875 1.095703125 79.4384765625 -1.9921875Q73.9599609375 -5.080078125 70.84716796875 -10.58349609375Q67.734375 -16.0869140625 67.734375 -23.009765625Q67.734375 -29.9326171875 70.84716796875 -35.43603515625Q73.9599609375 -40.939453125 79.4384765625 -44.02734375Q84.9169921875 -47.115234375 91.740234375 -47.115234375Q98.5634765625 -47.115234375 104.0419921875 -44.02734375Q109.5205078125 -40.939453125 112.63330078125 -35.43603515625Q115.74609375 -29.9326171875 115.74609375 -23.009765625ZM75.603515625 -23.009765625Q75.603515625 -18.12890625 77.595703125 -14.31884765625Q79.587890625 -10.5087890625 83.24853515625 -8.39208984375Q86.9091796875 -6.275390625 91.740234375 -6.275390625Q96.5712890625 -6.275390625 100.23193359375 -8.39208984375Q103.892578125 -10.5087890625 105.884765625 -14.31884765625Q107.876953125 -18.12890625 107.876953125 -23.009765625Q107.876953125 -27.890625 105.884765625 -31.70068359375Q103.892578125 -35.5107421875 100.23193359375 -37.62744140625Q96.5712890625 -39.744140625 91.740234375 -39.744140625Q86.9091796875 -39.744140625 83.24853515625 -37.62744140625Q79.587890625 -35.5107421875 77.595703125 -31.70068359375Q75.603515625 -27.890625 75.603515625 -23.009765625Z M148.8662109375 -56.9765625V-42.03515625H169.3359375Q171.029296875 -42.03515625 171.75146484375 -41.26318359375Q172.4736328125 -40.4912109375 172.4736328125 -38.6484375Q172.4736328125 -36.8056640625 171.75146484375 -36.03369140625Q171.029296875 -35.26171875 169.3359375 -35.26171875H148.8662109375V-17.1328125Q148.8662109375 -11.455078125 150.83349609375 -8.8154296875Q152.80078125 -6.17578125 157.681640625 -6.17578125Q161.0185546875 -6.17578125 164.7041015625 -7.5205078125Q168.3896484375 -8.865234375 171.826171875 -11.1064453125Q172.5234375 -11.6044921875 173.3701171875 -11.6044921875Q175.0634765625 -11.6044921875 176.2587890625 -9.3134765625Q176.90625 -8.0185546875 176.90625 -7.072265625Q176.90625 -5.478515625 175.2626953125 -4.482421875Q171.3779296875 -2.0419921875 166.5966796875 -0.47314453125Q161.8154296875 1.095703125 157.681640625 1.095703125Q149.21484375 1.095703125 145.30517578125 -3.31201171875Q141.3955078125 -7.7197265625 141.3955078125 -16.4853515625V-35.26171875H131.28515625Q129.591796875 -35.26171875 128.86962890625 -36.03369140625Q128.1474609375 -36.8056640625 128.1474609375 -38.6484375Q128.1474609375 -40.4912109375 128.86962890625 -41.26318359375Q129.591796875 -42.03515625 131.28515625 -42.03515625H141.3955078125V-56.9765625Q141.3955078125 -58.7197265625 142.2421875 -59.466796875Q143.0888671875 -60.2138671875 145.130859375 -60.2138671875Q147.1728515625 -60.2138671875 148.01953125 -59.466796875Q148.8662109375 -58.7197265625 148.8662109375 -56.9765625Z M210.0263671875 -56.9765625V-42.03515625H230.49609375Q232.189453125 -42.03515625 232.91162109375 -41.26318359375Q233.6337890625 -40.4912109375 233.6337890625 -38.6484375Q233.6337890625 -36.8056640625 232.91162109375 -36.03369140625Q232.189453125 -35.26171875 230.49609375 -35.26171875H210.0263671875V-17.1328125Q210.0263671875 -11.455078125 211.99365234375 -8.8154296875Q213.9609375 -6.17578125 218.841796875 -6.17578125Q222.1787109375 -6.17578125 225.8642578125 -7.5205078125Q229.5498046875 -8.865234375 232.986328125 -11.1064453125Q233.68359375 -11.6044921875 234.5302734375 -11.6044921875Q236.2236328125 -11.6044921875 237.4189453125 -9.3134765625Q238.06640625 -8.0185546875 238.06640625 -7.072265625Q238.06640625 -5.478515625 236.4228515625 -4.482421875Q232.5380859375 -2.0419921875 227.7568359375 -0.47314453125Q222.9755859375 1.095703125 218.841796875 1.095703125Q210.375 1.095703125 206.46533203125 -3.31201171875Q202.5556640625 -7.7197265625 202.5556640625 -16.4853515625V-35.26171875H192.4453125Q190.751953125 -35.26171875 190.02978515625 -36.03369140625Q189.3076171875 -36.8056640625 189.3076171875 -38.6484375Q189.3076171875 -40.4912109375 190.02978515625 -41.26318359375Q190.751953125 -42.03515625 192.4453125 -42.03515625H202.5556640625V-56.9765625Q202.5556640625 -58.7197265625 203.40234375 -59.466796875Q204.2490234375 -60.2138671875 206.291015625 -60.2138671875Q208.3330078125 -60.2138671875 209.1796875 -59.466796875Q210.0263671875 -58.7197265625 210.0263671875 -56.9765625Z M299.2265625 -23.009765625Q299.2265625 -16.0869140625 296.11376953125 -10.58349609375Q293.0009765625 -5.080078125 287.5224609375 -1.9921875Q282.0439453125 1.095703125 275.220703125 1.095703125Q268.3974609375 1.095703125 262.9189453125 -1.9921875Q257.4404296875 -5.080078125 254.32763671875 -10.58349609375Q251.21484375 -16.0869140625 251.21484375 -23.009765625Q251.21484375 -29.9326171875 254.32763671875 -35.43603515625Q257.4404296875 -40.939453125 262.9189453125 -44.02734375Q268.3974609375 -47.115234375 275.220703125 -47.115234375Q282.0439453125 -47.115234375 287.5224609375 -44.02734375Q293.0009765625 -40.939453125 296.11376953125 -35.43603515625Q299.2265625 -29.9326171875 299.2265625 -23.009765625ZM259.083984375 -23.009765625Q259.083984375 -18.12890625 261.076171875 -14.31884765625Q263.068359375 -10.5087890625 266.72900390625 -8.39208984375Q270.3896484375 -6.275390625 275.220703125 -6.275390625Q280.0517578125 -6.275390625 283.71240234375 -8.39208984375Q287.373046875 -10.5087890625 289.365234375 -14.31884765625Q291.357421875 -18.12890625 291.357421875 -23.009765625Q291.357421875 -27.890625 289.365234375 -31.70068359375Q287.373046875 -35.5107421875 283.71240234375 -37.62744140625Q280.0517578125 -39.744140625 275.220703125 -39.744140625Q270.3896484375 -39.744140625 266.72900390625 -37.62744140625Q263.068359375 -35.5107421875 261.076171875 -31.70068359375Q259.083984375 -27.890625 259.083984375 -23.009765625Z M332.3466796875 -56.9765625V-42.03515625H352.81640625Q354.509765625 -42.03515625 355.23193359375 -41.26318359375Q355.9541015625 -40.4912109375 355.9541015625 -38.6484375Q355.9541015625 -36.8056640625 355.23193359375 -36.03369140625Q354.509765625 -35.26171875 352.81640625 -35.26171875H332.3466796875V-17.1328125Q332.3466796875 -11.455078125 334.31396484375 -8.8154296875Q336.28125 -6.17578125 341.162109375 -6.17578125Q344.4990234375 -6.17578125 348.1845703125 -7.5205078125Q351.8701171875 -8.865234375 355.306640625 -11.1064453125Q356.00390625 -11.6044921875 356.8505859375 -11.6044921875Q358.5439453125 -11.6044921875 359.7392578125 -9.3134765625Q360.38671875 -8.0185546875 360.38671875 -7.072265625Q360.38671875 -5.478515625 358.7431640625 -4.482421875Q354.8583984375 -2.0419921875 350.0771484375 -0.47314453125Q345.2958984375 1.095703125 341.162109375 1.095703125Q332.6953125 1.095703125 328.78564453125 -3.31201171875Q324.8759765625 -7.7197265625 324.8759765625 -16.4853515625V-35.26171875H314.765625Q313.072265625 -35.26171875 312.35009765625 -36.03369140625Q311.6279296875 -36.8056640625 311.6279296875 -38.6484375Q311.6279296875 -40.4912109375 312.35009765625 -41.26318359375Q313.072265625 -42.03515625 314.765625 -42.03515625H324.8759765625V-56.9765625Q324.8759765625 -58.7197265625 325.72265625 -59.466796875Q326.5693359375 -60.2138671875 328.611328125 -60.2138671875Q330.6533203125 -60.2138671875 331.5 -59.466796875Q332.3466796875 -58.7197265625 332.3466796875 -56.9765625Z M421.2978515625 -24.2548828125Q421.2978515625 -22.5615234375 420.57568359375 -21.8642578125Q419.853515625 -21.1669921875 418.16015625 -21.1669921875H382.1015625Q382.4501953125 -13.74609375 386.50927734375 -9.93603515625Q390.568359375 -6.1259765625 397.9892578125 -6.1259765625Q402.5712890625 -6.1259765625 407.0537109375 -7.29638671875Q411.5361328125 -8.466796875 414.9228515625 -10.4091796875Q415.76953125 -10.857421875 416.466796875 -10.857421875Q418.2099609375 -10.857421875 419.3056640625 -8.2177734375Q419.75390625 -7.171875 419.75390625 -6.3251953125Q419.75390625 -4.3330078125 417.5625 -3.2373046875Q413.7275390625 -1.294921875 408.498046875 -0.099609375Q403.2685546875 1.095703125 397.9892578125 1.095703125Q390.46875 1.095703125 385.1396484375 -1.79296875Q379.810546875 -4.681640625 377.021484375 -10.1103515625Q374.232421875 -15.5390625 374.232421875 -23.009765625Q374.232421875 -30.1318359375 377.2705078125 -35.6103515625Q380.30859375 -41.0888671875 385.6875 -44.10205078125Q391.06640625 -47.115234375 397.9892578125 -47.115234375Q405.2109375 -47.115234375 410.31591796875 -44.20166015625Q415.4208984375 -41.2880859375 418.16015625 -36.13330078125Q420.8994140625 -30.978515625 421.2978515625 -24.2548828125ZM382.599609375 -28.1396484375H413.0302734375Q411.984375 -33.8671875 408.22412109375 -36.88037109375Q404.4638671875 -39.8935546875 397.9892578125 -39.8935546875Q391.86328125 -39.8935546875 387.85400390625 -36.78076171875Q383.8447265625 -33.66796875 382.599609375 -28.1396484375Z M479.12109375 -30.87890625V-6.7734375H483.205078125Q484.8984375 -6.7734375 485.62060546875 -6.00146484375Q486.3427734375 -5.2294921875 486.3427734375 -3.38671875Q486.3427734375 -1.5439453125 485.62060546875 -0.77197265625Q484.8984375 0.0 483.205078125 0.0H467.068359375Q465.375 0.0 464.65283203125 -0.77197265625Q463.9306640625 -1.5439453125 463.9306640625 -3.38671875Q463.9306640625 -5.2294921875 464.65283203125 -6.00146484375Q465.375 -6.7734375 467.068359375 -6.7734375H471.650390625V-30.1318359375Q471.650390625 -34.564453125 469.6083984375 -37.154296875Q467.56640625 -39.744140625 463.58203125 -39.744140625Q459.3486328125 -39.744140625 455.68798828125 -37.3037109375Q452.02734375 -34.86328125 449.8359375 -30.580078125Q447.64453125 -26.296875 447.64453125 -21.017578125V-6.7734375H452.2265625Q453.919921875 -6.7734375 454.64208984375 -6.00146484375Q455.3642578125 -5.2294921875 455.3642578125 -3.38671875Q455.3642578125 -1.5439453125 454.64208984375 -0.77197265625Q453.919921875 0.0 452.2265625 0.0H436.08984375Q434.396484375 0.0 433.67431640625 -0.77197265625Q432.9521484375 -1.5439453125 432.9521484375 -3.38671875Q432.9521484375 -5.2294921875 433.67431640625 -6.00146484375Q434.396484375 -6.7734375 436.08984375 -6.7734375H440.173828125V-39.24609375H435.09375Q433.400390625 -39.24609375 432.67822265625 -40.01806640625Q431.9560546875 -40.7900390625 431.9560546875 -42.6328125Q431.9560546875 -44.4755859375 432.67822265625 -45.24755859375Q433.400390625 -46.01953125 435.09375 -46.01953125H444.0087890625Q445.7021484375 -46.01953125 446.42431640625 -45.24755859375Q447.146484375 -44.4755859375 447.146484375 -42.6328125V-36.65625Q450.43359375 -41.736328125 454.84130859375 -44.42578125Q459.2490234375 -47.115234375 464.3291015625 -47.115234375Q468.861328125 -47.115234375 472.1982421875 -45.14794921875Q475.53515625 -43.1806640625 477.328125 -39.4951171875Q479.12109375 -35.8095703125 479.12109375 -30.87890625Z M539.28515625 -43.8779296875V-34.4150390625Q539.28515625 -32.671875 538.4384765625 -31.9248046875Q537.591796875 -31.177734375 535.5498046875 -31.177734375Q533.8564453125 -31.177734375 533.1591796875 -32.47265625Q531.017578125 -36.556640625 526.93359375 -38.22509765625Q522.849609375 -39.8935546875 516.57421875 -39.8935546875Q511.7431640625 -39.8935546875 509.02880859375 -38.17529296875Q506.314453125 -36.45703125 506.314453125 -33.369140625Q506.314453125 -31.775390625 507.33544921875 -30.779296875Q508.3564453125 -29.783203125 510.3486328125 -29.1357421875Q511.9921875 -28.587890625 514.15869140625 -28.2890625Q516.3251953125 -27.990234375 519.76171875 -27.6416015625Q524.5927734375 -27.09375 527.55615234375 -26.62060546875Q530.51953125 -26.1474609375 533.1591796875 -25.201171875Q537.1435546875 -23.7568359375 539.35986328125 -21.017578125Q541.576171875 -18.2783203125 541.576171875 -13.7958984375Q541.576171875 -9.3134765625 539.31005859375 -5.95166015625Q537.0439453125 -2.58984375 532.68603515625 -0.7470703125Q528.328125 1.095703125 522.251953125 1.095703125Q516.873046875 1.095703125 512.7890625 -0.3984375Q508.705078125 -1.892578125 505.6669921875 -4.9306640625V-2.1416015625Q505.6669921875 -0.3984375 504.8203125 0.3486328125Q503.9736328125 1.095703125 501.931640625 1.095703125Q499.8896484375 1.095703125 499.04296875 0.3486328125Q498.1962890625 -0.3984375 498.1962890625 -2.1416015625V-14.0947265625Q498.1962890625 -15.837890625 499.04296875 -16.5849609375Q499.8896484375 -17.33203125 501.931640625 -17.33203125Q502.9775390625 -17.33203125 503.5751953125 -16.85888671875Q504.1728515625 -16.3857421875 504.62109375 -15.2900390625Q506.4140625 -10.5087890625 510.59765625 -8.3173828125Q514.78125 -6.1259765625 521.75390625 -6.1259765625Q527.53125 -6.1259765625 530.619140625 -8.2177734375Q533.70703125 -10.3095703125 533.70703125 -13.7958984375Q533.70703125 -15.4892578125 532.611328125 -16.5849609375Q531.515625 -17.6806640625 529.4736328125 -18.3779296875Q527.73046875 -18.92578125 525.46435546875 -19.29931640625Q523.1982421875 -19.6728515625 519.7119140625 -20.021484375Q515.0302734375 -20.51953125 511.892578125 -21.0673828125Q508.7548828125 -21.615234375 506.115234375 -22.6611328125Q502.4794921875 -24.10546875 500.46240234375 -26.67041015625Q498.4453125 -29.2353515625 498.4453125 -33.369140625Q498.4453125 -37.7021484375 500.71142578125 -40.81494140625Q502.9775390625 -43.927734375 506.98681640625 -45.521484375Q510.99609375 -47.115234375 516.076171875 -47.115234375Q520.9072265625 -47.115234375 524.91650390625 -45.6708984375Q528.92578125 -44.2265625 531.814453125 -41.63671875V-43.8779296875Q531.814453125 -45.62109375 532.6611328125 -46.3681640625Q533.5078125 -47.115234375 535.5498046875 -47.115234375Q537.591796875 -47.115234375 538.4384765625 -46.3681640625Q539.28515625 -45.62109375 539.28515625 -43.8779296875Z M585.9521484375 -42.6328125V-6.7734375H601.939453125Q603.6328125 -6.7734375 604.35498046875 -6.00146484375Q605.0771484375 -5.2294921875 605.0771484375 -3.38671875Q605.0771484375 -1.5439453125 604.35498046875 -0.77197265625Q603.6328125 0.0 601.939453125 0.0H562.892578125Q561.19921875 0.0 560.47705078125 -0.77197265625Q559.7548828125 -1.5439453125 559.7548828125 -3.38671875Q559.7548828125 -5.2294921875 560.47705078125 -6.00146484375Q561.19921875 -6.7734375 562.892578125 -6.7734375H578.4814453125V-39.24609375H565.880859375Q564.1875 -39.24609375 563.46533203125 -40.01806640625Q562.7431640625 -40.7900390625 562.7431640625 -42.6328125Q562.7431640625 -44.4755859375 563.46533203125 -45.24755859375Q564.1875 -46.01953125 565.880859375 -46.01953125H582.814453125Q584.5078125 -46.01953125 585.22998046875 -45.24755859375Q585.9521484375 -44.4755859375 585.9521484375 -42.6328125ZM585.9521484375 -64.646484375V-58.171875Q585.9521484375 -56.37890625 584.9560546875 -55.65673828125Q583.9599609375 -54.9345703125 581.220703125 -54.9345703125Q578.4814453125 -54.9345703125 577.4853515625 -55.65673828125Q576.4892578125 -56.37890625 576.4892578125 -58.171875V-64.646484375Q576.4892578125 -66.439453125 577.4853515625 -67.16162109375Q578.4814453125 -67.8837890625 581.220703125 -67.8837890625Q583.9599609375 -67.8837890625 584.9560546875 -67.16162109375Q585.9521484375 -66.439453125 585.9521484375 -64.646484375Z M666.1875 -23.009765625Q666.1875 -16.0869140625 663.07470703125 -10.58349609375Q659.9619140625 -5.080078125 654.4833984375 -1.9921875Q649.0048828125 1.095703125 642.181640625 1.095703125Q635.3583984375 1.095703125 629.8798828125 -1.9921875Q624.4013671875 -5.080078125 621.28857421875 -10.58349609375Q618.17578125 -16.0869140625 618.17578125 -23.009765625Q618.17578125 -29.9326171875 621.28857421875 -35.43603515625Q624.4013671875 -40.939453125 629.8798828125 -44.02734375Q635.3583984375 -47.115234375 642.181640625 -47.115234375Q649.0048828125 -47.115234375 654.4833984375 -44.02734375Q659.9619140625 -40.939453125 663.07470703125 -35.43603515625Q666.1875 -29.9326171875 666.1875 -23.009765625ZM626.044921875 -23.009765625Q626.044921875 -18.12890625 628.037109375 -14.31884765625Q630.029296875 -10.5087890625 633.68994140625 -8.39208984375Q637.3505859375 -6.275390625 642.181640625 -6.275390625Q647.0126953125 -6.275390625 650.67333984375 -8.39208984375Q654.333984375 -10.5087890625 656.326171875 -14.31884765625Q658.318359375 -18.12890625 658.318359375 -23.009765625Q658.318359375 -27.890625 656.326171875 -31.70068359375Q654.333984375 -35.5107421875 650.67333984375 -37.62744140625Q647.0126953125 -39.744140625 642.181640625 -39.744140625Q637.3505859375 -39.744140625 633.68994140625 -37.62744140625Q630.029296875 -35.5107421875 628.037109375 -31.70068359375Q626.044921875 -27.890625 626.044921875 -23.009765625Z M723.76171875 -30.87890625V-6.7734375H727.845703125Q729.5390625 -6.7734375 730.26123046875 -6.00146484375Q730.9833984375 -5.2294921875 730.9833984375 -3.38671875Q730.9833984375 -1.5439453125 730.26123046875 -0.77197265625Q729.5390625 0.0 727.845703125 0.0H711.708984375Q710.015625 0.0 709.29345703125 -0.77197265625Q708.5712890625 -1.5439453125 708.5712890625 -3.38671875Q708.5712890625 -5.2294921875 709.29345703125 -6.00146484375Q710.015625 -6.7734375 711.708984375 -6.7734375H716.291015625V-30.1318359375Q716.291015625 -34.564453125 714.2490234375 -37.154296875Q712.20703125 -39.744140625 708.22265625 -39.744140625Q703.9892578125 -39.744140625 700.32861328125 -37.3037109375Q696.66796875 -34.86328125 694.4765625 -30.580078125Q692.28515625 -26.296875 692.28515625 -21.017578125V-6.7734375H696.8671875Q698.560546875 -6.7734375 699.28271484375 -6.00146484375Q700.0048828125 -5.2294921875 700.0048828125 -3.38671875Q700.0048828125 -1.5439453125 699.28271484375 -0.77197265625Q698.560546875 0.0 696.8671875 0.0H680.73046875Q679.037109375 0.0 678.31494140625 -0.77197265625Q677.5927734375 -1.5439453125 677.5927734375 -3.38671875Q677.5927734375 -5.2294921875 678.31494140625 -6.00146484375Q679.037109375 -6.7734375 680.73046875 -6.7734375H684.814453125V-39.24609375H679.734375Q678.041015625 -39.24609375 677.31884765625 -40.01806640625Q676.5966796875 -40.7900390625 676.5966796875 -42.6328125Q676.5966796875 -44.4755859375 677.31884765625 -45.24755859375Q678.041015625 -46.01953125 679.734375 -46.01953125H688.6494140625Q690.3427734375 -46.01953125 691.06494140625 -45.24755859375Q691.787109375 -44.4755859375 691.787109375 -42.6328125V-36.65625Q695.07421875 -41.736328125 699.48193359375 -44.42578125Q703.8896484375 -47.115234375 708.9697265625 -47.115234375Q713.501953125 -47.115234375 716.8388671875 -45.14794921875Q720.17578125 -43.1806640625 721.96875 -39.4951171875Q723.76171875 -35.8095703125 723.76171875 -30.87890625Z M788.2587890625 -24.2548828125Q788.2587890625 -22.5615234375 787.53662109375 -21.8642578125Q786.814453125 -21.1669921875 785.12109375 -21.1669921875H749.0625Q749.4111328125 -13.74609375 753.47021484375 -9.93603515625Q757.529296875 -6.1259765625 764.9501953125 -6.1259765625Q769.5322265625 -6.1259765625 774.0146484375 -7.29638671875Q778.4970703125 -8.466796875 781.8837890625 -10.4091796875Q782.73046875 -10.857421875 783.427734375 -10.857421875Q785.1708984375 -10.857421875 786.2666015625 -8.2177734375Q786.71484375 -7.171875 786.71484375 -6.3251953125Q786.71484375 -4.3330078125 784.5234375 -3.2373046875Q780.6884765625 -1.294921875 775.458984375 -0.099609375Q770.2294921875 1.095703125 764.9501953125 1.095703125Q757.4296875 1.095703125 752.1005859375 -1.79296875Q746.771484375 -4.681640625 743.982421875 -10.1103515625Q741.193359375 -15.5390625 741.193359375 -23.009765625Q741.193359375 -30.1318359375 744.2314453125 -35.6103515625Q747.26953125 -41.0888671875 752.6484375 -44.10205078125Q758.02734375 -47.115234375 764.9501953125 -47.115234375Q772.171875 -47.115234375 777.27685546875 -44.20166015625Q782.3818359375 -41.2880859375 785.12109375 -36.13330078125Q787.8603515625 -30.978515625 788.2587890625 -24.2548828125ZM749.560546875 -28.1396484375H779.9912109375Q778.9453125 -33.8671875 775.18505859375 -36.88037109375Q771.4248046875 -39.8935546875 764.9501953125 -39.8935546875Q758.82421875 -39.8935546875 754.81494140625 -36.78076171875Q750.8056640625 -33.66796875 749.560546875 -28.1396484375Z" transform="translate(0.0,230)" fill="currentColor" class="t"/></svg></a>
+  <a href="#" aria-label="Sotto Tensione, inizio pagina" style="background:none"><svg class="word" viewBox="0 178 795 72" role="img" aria-label="Sotto Tensione"><path d="M50.00390625 -43.8779296875V-34.4150390625Q50.00390625 -32.671875 49.1572265625 -31.9248046875Q48.310546875 -31.177734375 46.2685546875 -31.177734375Q44.5751953125 -31.177734375 43.8779296875 -32.47265625Q41.736328125 -36.556640625 37.65234375 -38.22509765625Q33.568359375 -39.8935546875 27.29296875 -39.8935546875Q22.4619140625 -39.8935546875 19.74755859375 -38.17529296875Q17.033203125 -36.45703125 17.033203125 -33.369140625Q17.033203125 -31.775390625 18.05419921875 -30.779296875Q19.0751953125 -29.783203125 21.0673828125 -29.1357421875Q22.7109375 -28.587890625 24.87744140625 -28.2890625Q27.0439453125 -27.990234375 30.48046875 -27.6416015625Q35.3115234375 -27.09375 38.27490234375 -26.62060546875Q41.23828125 -26.1474609375 43.8779296875 -25.201171875Q47.8623046875 -23.7568359375 50.07861328125 -21.017578125Q52.294921875 -18.2783203125 52.294921875 -13.7958984375Q52.294921875 -9.3134765625 50.02880859375 -5.95166015625Q47.7626953125 -2.58984375 43.40478515625 -0.7470703125Q39.046875 1.095703125 32.970703125 1.095703125Q27.591796875 1.095703125 23.5078125 -0.3984375Q19.423828125 -1.892578125 16.3857421875 -4.9306640625V-2.1416015625Q16.3857421875 -0.3984375 15.5390625 0.3486328125Q14.6923828125 1.095703125 12.650390625 1.095703125Q10.6083984375 1.095703125 9.76171875 0.3486328125Q8.9150390625 -0.3984375 8.9150390625 -2.1416015625V-14.0947265625Q8.9150390625 -15.837890625 9.76171875 -16.5849609375Q10.6083984375 -17.33203125 12.650390625 -17.33203125Q13.6962890625 -17.33203125 14.2939453125 -16.85888671875Q14.8916015625 -16.3857421875 15.33984375 -15.2900390625Q17.1328125 -10.5087890625 21.31640625 -8.3173828125Q25.5 -6.1259765625 32.47265625 -6.1259765625Q38.25 -6.1259765625 41.337890625 -8.2177734375Q44.42578125 -10.3095703125 44.42578125 -13.7958984375Q44.42578125 -15.4892578125 43.330078125 -16.5849609375Q42.234375 -17.6806640625 40.1923828125 -18.3779296875Q38.44921875 -18.92578125 36.18310546875 -19.29931640625Q33.9169921875 -19.6728515625 30.4306640625 -20.021484375Q25.7490234375 -20.51953125 22.611328125 -21.0673828125Q19.4736328125 -21.615234375 16.833984375 -22.6611328125Q13.1982421875 -24.10546875 11.18115234375 -26.67041015625Q9.1640625 -29.2353515625 9.1640625 -33.369140625Q9.1640625 -37.7021484375 11.43017578125 -40.81494140625Q13.6962890625 -43.927734375 17.70556640625 -45.521484375Q21.71484375 -47.115234375 26.794921875 -47.115234375Q31.6259765625 -47.115234375 35.63525390625 -45.6708984375Q39.64453125 -44.2265625 42.533203125 -41.63671875V-43.8779296875Q42.533203125 -45.62109375 43.3798828125 -46.3681640625Q44.2265625 -47.115234375 46.2685546875 -47.115234375Q48.310546875 -47.115234375 49.1572265625 -46.3681640625Q50.00390625 -45.62109375 50.00390625 -43.8779296875Z M115.74609375 -23.009765625Q115.74609375 -16.0869140625 112.63330078125 -10.58349609375Q109.5205078125 -5.080078125 104.0419921875 -1.9921875Q98.5634765625 1.095703125 91.740234375 1.095703125Q84.9169921875 1.095703125 79.4384765625 -1.9921875Q73.9599609375 -5.080078125 70.84716796875 -10.58349609375Q67.734375 -16.0869140625 67.734375 -23.009765625Q67.734375 -29.9326171875 70.84716796875 -35.43603515625Q73.9599609375 -40.939453125 79.4384765625 -44.02734375Q84.9169921875 -47.115234375 91.740234375 -47.115234375Q98.5634765625 -47.115234375 104.0419921875 -44.02734375Q109.5205078125 -40.939453125 112.63330078125 -35.43603515625Q115.74609375 -29.9326171875 115.74609375 -23.009765625ZM75.603515625 -23.009765625Q75.603515625 -18.12890625 77.595703125 -14.31884765625Q79.587890625 -10.5087890625 83.24853515625 -8.39208984375Q86.9091796875 -6.275390625 91.740234375 -6.275390625Q96.5712890625 -6.275390625 100.23193359375 -8.39208984375Q103.892578125 -10.5087890625 105.884765625 -14.31884765625Q107.876953125 -18.12890625 107.876953125 -23.009765625Q107.876953125 -27.890625 105.884765625 -31.70068359375Q103.892578125 -35.5107421875 100.23193359375 -37.62744140625Q96.5712890625 -39.744140625 91.740234375 -39.744140625Q86.9091796875 -39.744140625 83.24853515625 -37.62744140625Q79.587890625 -35.5107421875 77.595703125 -31.70068359375Q75.603515625 -27.890625 75.603515625 -23.009765625Z M148.8662109375 -56.9765625V-42.03515625H169.3359375Q171.029296875 -42.03515625 171.75146484375 -41.26318359375Q172.4736328125 -40.4912109375 172.4736328125 -38.6484375Q172.4736328125 -36.8056640625 171.75146484375 -36.03369140625Q171.029296875 -35.26171875 169.3359375 -35.26171875H148.8662109375V-17.1328125Q148.8662109375 -11.455078125 150.83349609375 -8.8154296875Q152.80078125 -6.17578125 157.681640625 -6.17578125Q161.0185546875 -6.17578125 164.7041015625 -7.5205078125Q168.3896484375 -8.865234375 171.826171875 -11.1064453125Q172.5234375 -11.6044921875 173.3701171875 -11.6044921875Q175.0634765625 -11.6044921875 176.2587890625 -9.3134765625Q176.90625 -8.0185546875 176.90625 -7.072265625Q176.90625 -5.478515625 175.2626953125 -4.482421875Q171.3779296875 -2.0419921875 166.5966796875 -0.47314453125Q161.8154296875 1.095703125 157.681640625 1.095703125Q149.21484375 1.095703125 145.30517578125 -3.31201171875Q141.3955078125 -7.7197265625 141.3955078125 -16.4853515625V-35.26171875H131.28515625Q129.591796875 -35.26171875 128.86962890625 -36.03369140625Q128.1474609375 -36.8056640625 128.1474609375 -38.6484375Q128.1474609375 -40.4912109375 128.86962890625 -41.26318359375Q129.591796875 -42.03515625 131.28515625 -42.03515625H141.3955078125V-56.9765625Q141.3955078125 -58.7197265625 142.2421875 -59.466796875Q143.0888671875 -60.2138671875 145.130859375 -60.2138671875Q147.1728515625 -60.2138671875 148.01953125 -59.466796875Q148.8662109375 -58.7197265625 148.8662109375 -56.9765625Z M210.0263671875 -56.9765625V-42.03515625H230.49609375Q232.189453125 -42.03515625 232.91162109375 -41.26318359375Q233.6337890625 -40.4912109375 233.6337890625 -38.6484375Q233.6337890625 -36.8056640625 232.91162109375 -36.03369140625Q232.189453125 -35.26171875 230.49609375 -35.26171875H210.0263671875V-17.1328125Q210.0263671875 -11.455078125 211.99365234375 -8.8154296875Q213.9609375 -6.17578125 218.841796875 -6.17578125Q222.1787109375 -6.17578125 225.8642578125 -7.5205078125Q229.5498046875 -8.865234375 232.986328125 -11.1064453125Q233.68359375 -11.6044921875 234.5302734375 -11.6044921875Q236.2236328125 -11.6044921875 237.4189453125 -9.3134765625Q238.06640625 -8.0185546875 238.06640625 -7.072265625Q238.06640625 -5.478515625 236.4228515625 -4.482421875Q232.5380859375 -2.0419921875 227.7568359375 -0.47314453125Q222.9755859375 1.095703125 218.841796875 1.095703125Q210.375 1.095703125 206.46533203125 -3.31201171875Q202.5556640625 -7.7197265625 202.5556640625 -16.4853515625V-35.26171875H192.4453125Q190.751953125 -35.26171875 190.02978515625 -36.03369140625Q189.3076171875 -36.8056640625 189.3076171875 -38.6484375Q189.3076171875 -40.4912109375 190.02978515625 -41.26318359375Q190.751953125 -42.03515625 192.4453125 -42.03515625H202.5556640625V-56.9765625Q202.5556640625 -58.7197265625 203.40234375 -59.466796875Q204.2490234375 -60.2138671875 206.291015625 -60.2138671875Q208.3330078125 -60.2138671875 209.1796875 -59.466796875Q210.0263671875 -58.7197265625 210.0263671875 -56.9765625Z M299.2265625 -23.009765625Q299.2265625 -16.0869140625 296.11376953125 -10.58349609375Q293.0009765625 -5.080078125 287.5224609375 -1.9921875Q282.0439453125 1.095703125 275.220703125 1.095703125Q268.3974609375 1.095703125 262.9189453125 -1.9921875Q257.4404296875 -5.080078125 254.32763671875 -10.58349609375Q251.21484375 -16.0869140625 251.21484375 -23.009765625Q251.21484375 -29.9326171875 254.32763671875 -35.43603515625Q257.4404296875 -40.939453125 262.9189453125 -44.02734375Q268.3974609375 -47.115234375 275.220703125 -47.115234375Q282.0439453125 -47.115234375 287.5224609375 -44.02734375Q293.0009765625 -40.939453125 296.11376953125 -35.43603515625Q299.2265625 -29.9326171875 299.2265625 -23.009765625ZM259.083984375 -23.009765625Q259.083984375 -18.12890625 261.076171875 -14.31884765625Q263.068359375 -10.5087890625 266.72900390625 -8.39208984375Q270.3896484375 -6.275390625 275.220703125 -6.275390625Q280.0517578125 -6.275390625 283.71240234375 -8.39208984375Q287.373046875 -10.5087890625 289.365234375 -14.31884765625Q291.357421875 -18.12890625 291.357421875 -23.009765625Q291.357421875 -27.890625 289.365234375 -31.70068359375Q287.373046875 -35.5107421875 283.71240234375 -37.62744140625Q280.0517578125 -39.744140625 275.220703125 -39.744140625Q270.3896484375 -39.744140625 266.72900390625 -37.62744140625Q263.068359375 -35.5107421875 261.076171875 -31.70068359375Q259.083984375 -27.890625 259.083984375 -23.009765625Z M332.3466796875 -56.9765625V-42.03515625H352.81640625Q354.509765625 -42.03515625 355.23193359375 -41.26318359375Q355.9541015625 -40.4912109375 355.9541015625 -38.6484375Q355.9541015625 -36.8056640625 355.23193359375 -36.03369140625Q354.509765625 -35.26171875 352.81640625 -35.26171875H332.3466796875V-17.1328125Q332.3466796875 -11.455078125 334.31396484375 -8.8154296875Q336.28125 -6.17578125 341.162109375 -6.17578125Q344.4990234375 -6.17578125 348.1845703125 -7.5205078125Q351.8701171875 -8.865234375 355.306640625 -11.1064453125Q356.00390625 -11.6044921875 356.8505859375 -11.6044921875Q358.5439453125 -11.6044921875 359.7392578125 -9.3134765625Q360.38671875 -8.0185546875 360.38671875 -7.072265625Q360.38671875 -5.478515625 358.7431640625 -4.482421875Q354.8583984375 -2.0419921875 350.0771484375 -0.47314453125Q345.2958984375 1.095703125 341.162109375 1.095703125Q332.6953125 1.095703125 328.78564453125 -3.31201171875Q324.8759765625 -7.7197265625 324.8759765625 -16.4853515625V-35.26171875H314.765625Q313.072265625 -35.26171875 312.35009765625 -36.03369140625Q311.6279296875 -36.8056640625 311.6279296875 -38.6484375Q311.6279296875 -40.4912109375 312.35009765625 -41.26318359375Q313.072265625 -42.03515625 314.765625 -42.03515625H324.8759765625V-56.9765625Q324.8759765625 -58.7197265625 325.72265625 -59.466796875Q326.5693359375 -60.2138671875 328.611328125 -60.2138671875Q330.6533203125 -60.2138671875 331.5 -59.466796875Q332.3466796875 -58.7197265625 332.3466796875 -56.9765625Z M421.2978515625 -24.2548828125Q421.2978515625 -22.5615234375 420.57568359375 -21.8642578125Q419.853515625 -21.1669921875 418.16015625 -21.1669921875H382.1015625Q382.4501953125 -13.74609375 386.50927734375 -9.93603515625Q390.568359375 -6.1259765625 397.9892578125 -6.1259765625Q402.5712890625 -6.1259765625 407.0537109375 -7.29638671875Q411.5361328125 -8.466796875 414.9228515625 -10.4091796875Q415.76953125 -10.857421875 416.466796875 -10.857421875Q418.2099609375 -10.857421875 419.3056640625 -8.2177734375Q419.75390625 -7.171875 419.75390625 -6.3251953125Q419.75390625 -4.3330078125 417.5625 -3.2373046875Q413.7275390625 -1.294921875 408.498046875 -0.099609375Q403.2685546875 1.095703125 397.9892578125 1.095703125Q390.46875 1.095703125 385.1396484375 -1.79296875Q379.810546875 -4.681640625 377.021484375 -10.1103515625Q374.232421875 -15.5390625 374.232421875 -23.009765625Q374.232421875 -30.1318359375 377.2705078125 -35.6103515625Q380.30859375 -41.0888671875 385.6875 -44.10205078125Q391.06640625 -47.115234375 397.9892578125 -47.115234375Q405.2109375 -47.115234375 410.31591796875 -44.20166015625Q415.4208984375 -41.2880859375 418.16015625 -36.13330078125Q420.8994140625 -30.978515625 421.2978515625 -24.2548828125ZM382.599609375 -28.1396484375H413.0302734375Q411.984375 -33.8671875 408.22412109375 -36.88037109375Q404.4638671875 -39.8935546875 397.9892578125 -39.8935546875Q391.86328125 -39.8935546875 387.85400390625 -36.78076171875Q383.8447265625 -33.66796875 382.599609375 -28.1396484375Z M479.12109375 -30.87890625V-6.7734375H483.205078125Q484.8984375 -6.7734375 485.62060546875 -6.00146484375Q486.3427734375 -5.2294921875 486.3427734375 -3.38671875Q486.3427734375 -1.5439453125 485.62060546875 -0.77197265625Q484.8984375 0.0 483.205078125 0.0H467.068359375Q465.375 0.0 464.65283203125 -0.77197265625Q463.9306640625 -1.5439453125 463.9306640625 -3.38671875Q463.9306640625 -5.2294921875 464.65283203125 -6.00146484375Q465.375 -6.7734375 467.068359375 -6.7734375H471.650390625V-30.1318359375Q471.650390625 -34.564453125 469.6083984375 -37.154296875Q467.56640625 -39.744140625 463.58203125 -39.744140625Q459.3486328125 -39.744140625 455.68798828125 -37.3037109375Q452.02734375 -34.86328125 449.8359375 -30.580078125Q447.64453125 -26.296875 447.64453125 -21.017578125V-6.7734375H452.2265625Q453.919921875 -6.7734375 454.64208984375 -6.00146484375Q455.3642578125 -5.2294921875 455.3642578125 -3.38671875Q455.3642578125 -1.5439453125 454.64208984375 -0.77197265625Q453.919921875 0.0 452.2265625 0.0H436.08984375Q434.396484375 0.0 433.67431640625 -0.77197265625Q432.9521484375 -1.5439453125 432.9521484375 -3.38671875Q432.9521484375 -5.2294921875 433.67431640625 -6.00146484375Q434.396484375 -6.7734375 436.08984375 -6.7734375H440.173828125V-39.24609375H435.09375Q433.400390625 -39.24609375 432.67822265625 -40.01806640625Q431.9560546875 -40.7900390625 431.9560546875 -42.6328125Q431.9560546875 -44.4755859375 432.67822265625 -45.24755859375Q433.400390625 -46.01953125 435.09375 -46.01953125H444.0087890625Q445.7021484375 -46.01953125 446.42431640625 -45.24755859375Q447.146484375 -44.4755859375 447.146484375 -42.6328125V-36.65625Q450.43359375 -41.736328125 454.84130859375 -44.42578125Q459.2490234375 -47.115234375 464.3291015625 -47.115234375Q468.861328125 -47.115234375 472.1982421875 -45.14794921875Q475.53515625 -43.1806640625 477.328125 -39.4951171875Q479.12109375 -35.8095703125 479.12109375 -30.87890625Z M539.28515625 -43.8779296875V-34.4150390625Q539.28515625 -32.671875 538.4384765625 -31.9248046875Q537.591796875 -31.177734375 535.5498046875 -31.177734375Q533.8564453125 -31.177734375 533.1591796875 -32.47265625Q531.017578125 -36.556640625 526.93359375 -38.22509765625Q522.849609375 -39.8935546875 516.57421875 -39.8935546875Q511.7431640625 -39.8935546875 509.02880859375 -38.17529296875Q506.314453125 -36.45703125 506.314453125 -33.369140625Q506.314453125 -31.775390625 507.33544921875 -30.779296875Q508.3564453125 -29.783203125 510.3486328125 -29.1357421875Q511.9921875 -28.587890625 514.15869140625 -28.2890625Q516.3251953125 -27.990234375 519.76171875 -27.6416015625Q524.5927734375 -27.09375 527.55615234375 -26.62060546875Q530.51953125 -26.1474609375 533.1591796875 -25.201171875Q537.1435546875 -23.7568359375 539.35986328125 -21.017578125Q541.576171875 -18.2783203125 541.576171875 -13.7958984375Q541.576171875 -9.3134765625 539.31005859375 -5.95166015625Q537.0439453125 -2.58984375 532.68603515625 -0.7470703125Q528.328125 1.095703125 522.251953125 1.095703125Q516.873046875 1.095703125 512.7890625 -0.3984375Q508.705078125 -1.892578125 505.6669921875 -4.9306640625V-2.1416015625Q505.6669921875 -0.3984375 504.8203125 0.3486328125Q503.9736328125 1.095703125 501.931640625 1.095703125Q499.8896484375 1.095703125 499.04296875 0.3486328125Q498.1962890625 -0.3984375 498.1962890625 -2.1416015625V-14.0947265625Q498.1962890625 -15.837890625 499.04296875 -16.5849609375Q499.8896484375 -17.33203125 501.931640625 -17.33203125Q502.9775390625 -17.33203125 503.5751953125 -16.85888671875Q504.1728515625 -16.3857421875 504.62109375 -15.2900390625Q506.4140625 -10.5087890625 510.59765625 -8.3173828125Q514.78125 -6.1259765625 521.75390625 -6.1259765625Q527.53125 -6.1259765625 530.619140625 -8.2177734375Q533.70703125 -10.3095703125 533.70703125 -13.7958984375Q533.70703125 -15.4892578125 532.611328125 -16.5849609375Q531.515625 -17.6806640625 529.4736328125 -18.3779296875Q527.73046875 -18.92578125 525.46435546875 -19.29931640625Q523.1982421875 -19.6728515625 519.7119140625 -20.021484375Q515.0302734375 -20.51953125 511.892578125 -21.0673828125Q508.7548828125 -21.615234375 506.115234375 -22.6611328125Q502.4794921875 -24.10546875 500.46240234375 -26.67041015625Q498.4453125 -29.2353515625 498.4453125 -33.369140625Q498.4453125 -37.7021484375 500.71142578125 -40.81494140625Q502.9775390625 -43.927734375 506.98681640625 -45.521484375Q510.99609375 -47.115234375 516.076171875 -47.115234375Q520.9072265625 -47.115234375 524.91650390625 -45.6708984375Q528.92578125 -44.2265625 531.814453125 -41.63671875V-43.8779296875Q531.814453125 -45.62109375 532.6611328125 -46.3681640625Q533.5078125 -47.115234375 535.5498046875 -47.115234375Q537.591796875 -47.115234375 538.4384765625 -46.3681640625Q539.28515625 -45.62109375 539.28515625 -43.8779296875Z M585.9521484375 -42.6328125V-6.7734375H601.939453125Q603.6328125 -6.7734375 604.35498046875 -6.00146484375Q605.0771484375 -5.2294921875 605.0771484375 -3.38671875Q605.0771484375 -1.5439453125 604.35498046875 -0.77197265625Q603.6328125 0.0 601.939453125 0.0H562.892578125Q561.19921875 0.0 560.47705078125 -0.77197265625Q559.7548828125 -1.5439453125 559.7548828125 -3.38671875Q559.7548828125 -5.2294921875 560.47705078125 -6.00146484375Q561.19921875 -6.7734375 562.892578125 -6.7734375H578.4814453125V-39.24609375H565.880859375Q564.1875 -39.24609375 563.46533203125 -40.01806640625Q562.7431640625 -40.7900390625 562.7431640625 -42.6328125Q562.7431640625 -44.4755859375 563.46533203125 -45.24755859375Q564.1875 -46.01953125 565.880859375 -46.01953125H582.814453125Q584.5078125 -46.01953125 585.22998046875 -45.24755859375Q585.9521484375 -44.4755859375 585.9521484375 -42.6328125ZM585.9521484375 -64.646484375V-58.171875Q585.9521484375 -56.37890625 584.9560546875 -55.65673828125Q583.9599609375 -54.9345703125 581.220703125 -54.9345703125Q578.4814453125 -54.9345703125 577.4853515625 -55.65673828125Q576.4892578125 -56.37890625 576.4892578125 -58.171875V-64.646484375Q576.4892578125 -66.439453125 577.4853515625 -67.16162109375Q578.4814453125 -67.8837890625 581.220703125 -67.8837890625Q583.9599609375 -67.8837890625 584.9560546875 -67.16162109375Q585.9521484375 -66.439453125 585.9521484375 -64.646484375Z M666.1875 -23.009765625Q666.1875 -16.0869140625 663.07470703125 -10.58349609375Q659.9619140625 -5.080078125 654.4833984375 -1.9921875Q649.0048828125 1.095703125 642.181640625 1.095703125Q635.3583984375 1.095703125 629.8798828125 -1.9921875Q624.4013671875 -5.080078125 621.28857421875 -10.58349609375Q618.17578125 -16.0869140625 618.17578125 -23.009765625Q618.17578125 -29.9326171875 621.28857421875 -35.43603515625Q624.4013671875 -40.939453125 629.8798828125 -44.02734375Q635.3583984375 -47.115234375 642.181640625 -47.115234375Q649.0048828125 -47.115234375 654.4833984375 -44.02734375Q659.9619140625 -40.939453125 663.07470703125 -35.43603515625Q666.1875 -29.9326171875 666.1875 -23.009765625ZM626.044921875 -23.009765625Q626.044921875 -18.12890625 628.037109375 -14.31884765625Q630.029296875 -10.5087890625 633.68994140625 -8.39208984375Q637.3505859375 -6.275390625 642.181640625 -6.275390625Q647.0126953125 -6.275390625 650.67333984375 -8.39208984375Q654.333984375 -10.5087890625 656.326171875 -14.31884765625Q658.318359375 -18.12890625 658.318359375 -23.009765625Q658.318359375 -27.890625 656.326171875 -31.70068359375Q654.333984375 -35.5107421875 650.67333984375 -37.62744140625Q647.0126953125 -39.744140625 642.181640625 -39.744140625Q637.3505859375 -39.744140625 633.68994140625 -37.62744140625Q630.029296875 -35.5107421875 628.037109375 -31.70068359375Q626.044921875 -27.890625 626.044921875 -23.009765625Z M723.76171875 -30.87890625V-6.7734375H727.845703125Q729.5390625 -6.7734375 730.26123046875 -6.00146484375Q730.9833984375 -5.2294921875 730.9833984375 -3.38671875Q730.9833984375 -1.5439453125 730.26123046875 -0.77197265625Q729.5390625 0.0 727.845703125 0.0H711.708984375Q710.015625 0.0 709.29345703125 -0.77197265625Q708.5712890625 -1.5439453125 708.5712890625 -3.38671875Q708.5712890625 -5.2294921875 709.29345703125 -6.00146484375Q710.015625 -6.7734375 711.708984375 -6.7734375H716.291015625V-30.1318359375Q716.291015625 -34.564453125 714.2490234375 -37.154296875Q712.20703125 -39.744140625 708.22265625 -39.744140625Q703.9892578125 -39.744140625 700.32861328125 -37.3037109375Q696.66796875 -34.86328125 694.4765625 -30.580078125Q692.28515625 -26.296875 692.28515625 -21.017578125V-6.7734375H696.8671875Q698.560546875 -6.7734375 699.28271484375 -6.00146484375Q700.0048828125 -5.2294921875 700.0048828125 -3.38671875Q700.0048828125 -1.5439453125 699.28271484375 -0.77197265625Q698.560546875 0.0 696.8671875 0.0H680.73046875Q679.037109375 0.0 678.31494140625 -0.77197265625Q677.5927734375 -1.5439453125 677.5927734375 -3.38671875Q677.5927734375 -5.2294921875 678.31494140625 -6.00146484375Q679.037109375 -6.7734375 680.73046875 -6.7734375H684.814453125V-39.24609375H679.734375Q678.041015625 -39.24609375 677.31884765625 -40.01806640625Q676.5966796875 -40.7900390625 676.5966796875 -42.6328125Q676.5966796875 -44.4755859375 677.31884765625 -45.24755859375Q678.041015625 -46.01953125 679.734375 -46.01953125H688.6494140625Q690.3427734375 -46.01953125 691.06494140625 -45.24755859375Q691.787109375 -44.4755859375 691.787109375 -42.6328125V-36.65625Q695.07421875 -41.736328125 699.48193359375 -44.42578125Q703.8896484375 -47.115234375 708.9697265625 -47.115234375Q713.501953125 -47.115234375 716.8388671875 -45.14794921875Q720.17578125 -43.1806640625 721.96875 -39.4951171875Q723.76171875 -35.8095703125 723.76171875 -30.87890625Z M788.2587890625 -24.2548828125Q788.2587890625 -22.5615234375 787.53662109375 -21.8642578125Q786.814453125 -21.1669921875 785.12109375 -21.1669921875H749.0625Q749.4111328125 -13.74609375 753.47021484375 -9.93603515625Q757.529296875 -6.1259765625 764.9501953125 -6.1259765625Q769.5322265625 -6.1259765625 774.0146484375 -7.29638671875Q778.4970703125 -8.466796875 781.8837890625 -10.4091796875Q782.73046875 -10.857421875 783.427734375 -10.857421875Q785.1708984375 -10.857421875 786.2666015625 -8.2177734375Q786.71484375 -7.171875 786.71484375 -6.3251953125Q786.71484375 -4.3330078125 784.5234375 -3.2373046875Q780.6884765625 -1.294921875 775.458984375 -0.099609375Q770.2294921875 1.095703125 764.9501953125 1.095703125Q757.4296875 1.095703125 752.1005859375 -1.79296875Q746.771484375 -4.681640625 743.982421875 -10.1103515625Q741.193359375 -15.5390625 741.193359375 -23.009765625Q741.193359375 -30.1318359375 744.2314453125 -35.6103515625Q747.26953125 -41.0888671875 752.6484375 -44.10205078125Q758.02734375 -47.115234375 764.9501953125 -47.115234375Q772.171875 -47.115234375 777.27685546875 -44.20166015625Q782.3818359375 -41.2880859375 785.12109375 -36.13330078125Q787.8603515625 -30.978515625 788.2587890625 -24.2548828125ZM749.560546875 -28.1396484375H779.9912109375Q778.9453125 -33.8671875 775.18505859375 -36.88037109375Q771.4248046875 -39.8935546875 764.9501953125 -39.8935546875Q758.82421875 -39.8935546875 754.81494140625 -36.78076171875Q750.8056640625 -33.66796875 749.560546875 -28.1396484375Z" transform="translate(0.0,230)" fill="currentColor" class="t"/></svg></a>
   <nav aria-label="Sezioni"><ul>
     <li><a href="#post">Fonti dei post</a></li>
     <li><a href="#pozzaglio">Pozzaglio</a></li>
@@ -175,6 +353,7 @@ h2.box.bio{background:var(--arancio)}
     <li><a href="#documenti">Documenti</a></li>
   </ul></nav>
 </div>
+<svg class="line" viewBox="14 -8 572 130" aria-hidden="true"><path pathLength="1" d="M-877 67 C -844 67, -820 112, -787 112 C -752 112, -727 67, -692 67 C -659 67, -635 112, -602 112 C -567 112, -542 67, -507 67 C -474 67, -450 112, -417 112 C -382 112, -357 67, -322 67 C -289 67, -265 112, -232 112 C -197 112, -172 67, -137 67 C -104 67, -80 112, -47 112 C -12 112, 13 67, 48 67 C 81 67, 105 112, 138 112 C 172 112, 196 64, 230 64 C 264 64, 288 106, 322 106 C 336 106, 345 97, 359 97 C 365 97, 370 102, 376 102 C 387 102, 395 3, 406 3 C 416 3, 424 93, 434 93 C 441 93, 446 84, 453 84 C 476 84, 493 99, 516 99 C 552 99, 576 66, 612 66 C 646 66, 671 110, 705 110 C 739 110, 763 66, 797 66 C 831 66, 856 110, 890 110 C 924 110, 948 66, 982 66 C 1016 66, 1041 110, 1075 110 C 1109 110, 1133 66, 1167 66 C 1201 66, 1226 110, 1260 110 C 1294 110, 1318 66, 1352 66 C 1386 66, 1411 110, 1445 110"/></svg>
 </header>
 
 <main class="wrap">
@@ -195,16 +374,16 @@ h2.box.bio{background:var(--arancio)}
   <h2 class="box" id="h-now">A che punto siamo</h2>
   <p class="small">Aggiornato il 29 dicembre 2026.</p>
   <ul class="now">
-    <li><span class="tag dc">Data center</span><h3>Pozzaglio ed Uniti</h3>
+    <li class="dc"><span class="tag dc">Data center</span><h3>Pozzaglio ed Uniti</h3>
       <p>Le osservazioni si sono chiuse il 19 dicembre, e c'è anche la nostra. Ora si aspettano il verbale della terza Conferenza e il parere motivato. Poi la variante passa in Consiglio comunale.</p>
       <a class="go" href="#pozzaglio">Tutto su Pozzaglio ↓</a></li>
-    <li><span class="tag dc">Data center</span><h3>Casalmaggiore</h3>
+    <li class="dc"><span class="tag dc">Data center</span><h3>Casalmaggiore</h3>
       <p>La Giunta ha approvato in via definitiva il piano per il data center, secondo la stampa locale.</p>
       <a class="go" href="#casalmaggiore">Tutto su Casalmaggiore ↓</a></li>
-    <li><span class="tag bess">Accumuli</span><h3>Castelverde</h3>
+    <li class="bess"><span class="tag bess">Accumuli</span><h3>Castelverde</h3>
       <p>Il Ministero ha autorizzato il 24 settembre 2026 un impianto di batterie da 260 MW.</p>
       <a class="go" href="#accumuli">Tutto sugli accumuli ↓</a></li>
-    <li><span class="tag bio">Biometano</span><h3>59 impianti in provincia</h3>
+    <li class="bio"><span class="tag bio">Biometano</span><h3>59 impianti in provincia</h3>
       <p>Sono quelli ammessi ai fondi PNRR, in 41 comuni. Uno è a Pozzaglio ed Uniti.</p>
       <a class="go" href="#biometano">Tutto sul biometano ↓</a></li>
   </ul>
@@ -214,68 +393,112 @@ h2.box.bio{background:var(--arancio)}
 <section class="blk" id="post" aria-labelledby="h-post">
   <h2 class="box" id="h-post">Le fonti dei post</h2>
   <p>Arrivi da Instagram o da Facebook? Qui trovi i documenti da cui vengono i post, dal più recente.</p>
-  <ol class="log">
-    <li>
-      <time datetime="2026-12-29">29 dic 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/reel/Dhivz6VS8bQ/">Quanta corrente consuma un data center?</a></b>
-        <span class="where">Fonti: Green 1 (Italy), Rapporto preliminare di scoping, per i 270 MW dichiarati; delibera di Giunta di Pozzaglio ed Uniti n. 60 del 30/10/2026; L.R. 11/2026, art. 2, modificata dalla L.R. 34/2026 (BURL, Supplemento n. 51 del 16/12/2026); ARERA per il consumo medio di una famiglia, 2.700 kWh l'anno.</span>
+  <ol class="fonti">
+    <!-- Il più recente in cima. Per un post nuovo copia un <li> intero e cambia: classe del filone (dc data center,
+    bess accumuli, bio biometano), data, titolo, una riga <span class="f"> per ogni fonte, link al post e aria-label.
+    Tutte le voci restano <details open>: è lo script qui sotto a chiuderle, tranne la prima. -->
+    <li class="dc"><details open>
+      <summary><time datetime="2026-12-29"><b>29</b> <span>dic 2026</span></time> <span class="t">Quanta corrente consuma un data center?</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonti:</span>
+        <span class="f">Green 1 (Italy), Rapporto preliminare di scoping, per i 270 MW dichiarati;</span>
+        <span class="f">delibera di Giunta di Pozzaglio ed Uniti n. 60 del 30/10/2026;</span>
+        <span class="f">L.R. 11/2026, art. 2, modificata dalla L.R. 34/2026 (BURL, Supplemento n. 51 del 16/12/2026);</span>
+        <span class="f">ARERA per il consumo medio di una famiglia, 2.700 kWh l'anno.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/reel/Dhivz6VS8bQ/" aria-label="Quanta corrente consuma un data center? (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-12-21">21 dic 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/DhOQRQ9iBWg/">I 5 punti della nostra osservazione</a></b>
-        <span class="where">Fonte: <a href="osservazione-vas-135620-dicembre-2026-pubblica.pdf">la nostra osservazione del 19/12/2026 (PDF)</a>, protocollo del Comune n. 6649.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-12-21"><b>21</b> <span>dic 2026</span></time> <span class="t">I 5 punti della nostra osservazione</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonte:</span>
+        <span class="f"><a href="osservazione-vas-135620-dicembre-2026-pubblica.pdf">la nostra osservazione del 19/12/2026 (PDF)</a>, protocollo del Comune n. 6649.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/DhOQRQ9iBWg/" aria-label="I 5 punti della nostra osservazione (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-12-18">18 dic 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/reel/DhGXnnroiGK/">Il Comune ha detto no. Il Difensore regionale sì.</a></b>
-        <span class="where">Fonti: Difensore regionale della Lombardia, GAR.2026.0019295 del 26/11/2026; note del Comune di Pozzaglio ed Uniti prot. 4809 e 5279 sugli atti e prot. 4329 sulle riprese.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-12-18"><b>18</b> <span>dic 2026</span></time> <span class="t">Il Comune ha detto no. Il Difensore regionale sì.</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonti:</span>
+        <span class="f">Difensore regionale della Lombardia, GAR.2026.0019295 del 26/11/2026;</span>
+        <span class="f">note del Comune di Pozzaglio ed Uniti prot. 4809 e 5279 sugli atti e prot. 4329 sulle riprese.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/reel/DhGXnnroiGK/" aria-label="Il Comune ha detto no. Il Difensore regionale sì. (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-12-11">11 dic 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/Dg0oCbWiIIs/">I data center di Pozzaglio e Casalmaggiore arrivano in Senato</a></b>
-        <span class="where">Fonte: <a href="https://www.senato.it/show-doc?leg=19&amp;tipodoc=Sindisp&amp;id=1530501&amp;idoggetto=0&amp;rif=1">Senato, atto di sindacato ispettivo n. 3-02961 del 09/12/2026</a>.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-12-11"><b>11</b> <span>dic 2026</span></time> <span class="t">I data center di Pozzaglio e Casalmaggiore arrivano in Senato</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonte:</span>
+        <span class="f"><a href="https://www.senato.it/show-doc?leg=19&amp;tipodoc=Sindisp&amp;id=1530501&amp;idoggetto=0&amp;rif=1">Senato, atto di sindacato ispettivo n. 3-02961 del 09/12/2026</a>.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/Dg0oCbWiIIs/" aria-label="I data center di Pozzaglio e Casalmaggiore arrivano in Senato (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-12-02">2 dic 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/DgdCRPyiKLu/">La nuova legge regionale sui data center</a></b>
-        <span class="where">Fonti: Consiglio regionale della Lombardia, atti della seduta del 30/11/2026. Il testo è poi uscito come L.R. 34/2026 (BURL, Supplemento n. 51 del 16/12/2026): 60%, 300% e 500% sono confermati.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-12-02"><b>2</b> <span>dic 2026</span></time> <span class="t">La nuova legge regionale sui data center</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonti:</span>
+        <span class="f">Consiglio regionale della Lombardia, atti della seduta del 30/11/2026. Il testo è poi uscito come L.R. 34/2026 (BURL, Supplemento n. 51 del 16/12/2026): 60%, 300% e 500% sono confermati.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/DgdCRPyiKLu/" aria-label="La nuova legge regionale sui data center (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-26">26 nov 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/reel/DgOEw3IIN-9/">Lacchiarella, il no dell'Istituto superiore di sanità</a></b>
-        <span class="where">Fonti: parere dell'Istituto superiore di sanità; procedura di VIA del Ministero dell'ambiente, ID 13535.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-11-26"><b>26</b> <span>nov 2026</span></time> <span class="t">Lacchiarella, il no dell'Istituto superiore di sanità</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonti:</span>
+        <span class="f">parere dell'Istituto superiore di sanità;</span>
+        <span class="f">procedura di VIA del Ministero dell'ambiente, ID 13535.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/reel/DgOEw3IIN-9/" aria-label="Lacchiarella, il no dell'Istituto superiore di sanità (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-23">23 nov 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/DgGYXQTCMRY/">Il sindaco ha scritto ai cittadini</a></b>
-        <span class="where">Fonti: volantino del sindaco di Pozzaglio ed Uniti; elaborati della variante al PGT, luglio e novembre 2026.</span>
+    </details></li>
+    <li class="dc"><details open>
+      <summary><time datetime="2026-11-23"><b>23</b> <span>nov 2026</span></time> <span class="t">Il sindaco ha scritto ai cittadini</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="lab">Fonti:</span>
+        <span class="f">volantino del sindaco di Pozzaglio ed Uniti;</span>
+        <span class="f">elaborati della variante al PGT, luglio e novembre 2026.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/DgGYXQTCMRY/" aria-label="Il sindaco ha scritto ai cittadini (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-16">16 nov 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/Dfzis1biAZT/">Biometano a Pozzaglio: dall'autorizzazione al fondo internazionale</a></b>
-        <span class="where">Fonti nella sezione <a href="#biometano">Biometano</a>.</span>
+    </details></li>
+    <li class="bio"><details open>
+      <summary><time datetime="2026-11-16"><b>16</b> <span>nov 2026</span></time> <span class="t">Biometano a Pozzaglio: dall'autorizzazione al fondo internazionale</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="f">Fonti nella sezione <a href="#biometano">Biometano</a>.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/Dfzis1biAZT/" aria-label="Biometano a Pozzaglio: dall'autorizzazione al fondo internazionale (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-03">3 nov 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/DfSoYM9iFqe/">Biometano: 59 impianti ammessi al PNRR</a></b>
-        <span class="where">Fonti nella sezione <a href="#biometano">Biometano</a>.</span>
+    </details></li>
+    <li class="bio"><details open>
+      <summary><time datetime="2026-11-03"><b>3</b> <span>nov 2026</span></time> <span class="t">Biometano: 59 impianti ammessi al PNRR</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="f">Fonti nella sezione <a href="#biometano">Biometano</a>.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/DfSoYM9iFqe/" aria-label="Biometano: 59 impianti ammessi al PNRR (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-10-28">28 ott 2026</time>
-      <div><b><a href="https://www.instagram.com/sottotensione.cr/p/DfCdSyuCJ2e/">Un accumulo da 260 MW a Castelverde</a></b>
-        <span class="where">Fonti nella sezione <a href="#accumuli">Accumuli</a>.</span>
+    </details></li>
+    <li class="bess"><details open>
+      <summary><time datetime="2026-10-28"><b>28</b> <span>ott 2026</span></time> <span class="t">Un accumulo da 260 MW a Castelverde</span><svg class="pm" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path class="v" d="M10 2V18"/></svg></summary>
+      <div class="atto">
+        <span class="f">Fonti nella sezione <a href="#accumuli">Accumuli</a>.</span>
+        <a class="ig" href="https://www.instagram.com/sottotensione.cr/p/DfCdSyuCJ2e/" aria-label="Un accumulo da 260 MW a Castelverde (Instagram)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8v.01"/></svg></a>
       </div>
-    </li>
+    </details></li>
   </ol>
+  <script>
+  /* senza JavaScript non ci sono filtri e le voci restano tutte aperte */
+  (function(){
+    var ol=document.querySelector('.fonti'),li=[].slice.call(ol.children),bar=document.createElement('div');
+    li.forEach(function(l,i){l.firstElementChild.open=!i});
+    bar.className='filtri';bar.setAttribute('role','group');bar.setAttribute('aria-labelledby','h-post');
+    [['','Tutti'],['dc','Data center'],['bess','Accumuli'],['bio','Biometano']].forEach(function(f){
+      var b=document.createElement('button');b.type='button';b.className=f[0];b.textContent=f[1];
+      b.setAttribute('aria-pressed',!f[0]);
+      b.onclick=function(){
+        [].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===b)});
+        li.forEach(function(l){l.hidden=!!f[0]&&l.className!==f[0]});
+      };
+      bar.appendChild(b);
+    });
+    ol.parentNode.insertBefore(bar,ol);
+  })();
+  </script>
 </section>
 
 <!-- ============ POZZAGLIO ============ -->
@@ -296,10 +519,21 @@ h2.box.bio{background:var(--arancio)}
   <h3>A che punto siamo</h3>
   <p class="small">La variante parte da tempo fa: il procedimento di redazione è avviato con la deliberazione della Giunta dell'Unione di Comuni Lombarda «Terra di Cascine» <span class="mono">n. 20 del 10 aprile 2019</span>; la valutazione ambientale è avviata più tardi, con la deliberazione <span class="mono">n. 70 del 13 dicembre 2021</span>.</p>
   <ol class="iter">
-    <li>
-      <strong>Variante al PGT e valutazione ambientale strategica (VAS)</strong><br>
-      <span class="here">← siamo qui</span>
-      <p>Il Comune modifica il proprio piano urbanistico e decide se quella funzione è ammissibile in quell'area e con quali prescrizioni. La prima proposta di variante e il Rapporto Ambientale sono rimasti a disposizione <span class="mono">dal 5 agosto al 18 settembre 2026</span> e la seconda Conferenza di Valutazione si è tenuta il 17 settembre. Il 30 ottobre la Giunta ha chiesto di cambiare la proposta. Il termine del parere motivato, previsto per il 2 novembre (<span class="mono">art. 15, comma 1, D.Lgs. 152/2006</span>), è stato interrotto. Gli elaborati aggiornati sono rimasti a disposizione <span class="mono">dal 5 novembre al 19 dicembre 2026</span> e la terza Conferenza si è tenuta il 21 dicembre. <span class="hl">Ora si aspettano il verbale e il parere motivato</span>, poi l'adozione in Consiglio comunale. A quel punto si riaprono le osservazioni e alla fine arriva l'approvazione.</p>
+    <!-- Quando si va avanti: le frasi già avvenute stanno in .fatto, una <span class="tappa"> ciascuna; la linea gialla
+    finisce sempre in fondo a .fatto, dove c'è «siamo qui». Poi viene la frase di adesso, poi quello che manca. -->
+    <li class="ora">
+      <div class="fatto">
+        <i class="filo" aria-hidden="true"></i>
+        <strong>Variante al PGT e valutazione ambientale strategica (VAS)</strong>
+        <span class="here">← siamo qui</span>
+        <p><span class="premessa">Il Comune modifica il proprio piano urbanistico e decide se quella funzione è ammissibile in quell'area e con quali prescrizioni.</span>
+        <span class="tappa">La prima proposta di variante e il Rapporto Ambientale sono rimasti a disposizione <span class="mono">dal 5 agosto al 18 settembre 2026</span> e la seconda Conferenza di Valutazione si è tenuta il 17 settembre.</span>
+        <span class="tappa">Il 30 ottobre la Giunta ha chiesto di cambiare la proposta.</span>
+        <span class="tappa">Il termine del parere motivato, previsto per il 2 novembre (<span class="mono">art. 15, comma 1, D.Lgs. 152/2006</span>), è stato interrotto.</span>
+        <span class="tappa">Gli elaborati aggiornati sono rimasti a disposizione <span class="mono">dal 5 novembre al 19 dicembre 2026</span> e la terza Conferenza si è tenuta il 21 dicembre.</span></p>
+      </div>
+      <p class="attesa"><span class="hl">Ora si aspettano il verbale e il parere motivato</span>, poi l'adozione in Consiglio comunale.</p>
+      <p>A quel punto si riaprono le osservazioni e alla fine arriva l'approvazione.</p>
     </li>
     <li>
       <strong>Procedimenti sul progetto</strong>
@@ -493,6 +727,25 @@ h2.box.bio{background:var(--arancio)}
       </li>
     </ol>
   </details>
+  <script>
+  /* si vedono gli ultimi tre, gli altri si aprono col pulsante. Nell'HTML c'è un elenco solo: basta aggiungere in cima.
+  Senza JavaScript si vede tutto */
+  (function(){
+    var ol=document.querySelector('#aggiornamenti~.log'),resto=[].slice.call(ol.children,3);
+    if(!resto.length)return;
+    var altri=document.createElement('div'),lista=ol.cloneNode(false),b=document.createElement('button');
+    resto.forEach(function(l){lista.appendChild(l)});
+    ol.after(b,altri);altri.append(lista,document.querySelector('.older'));
+    altri.id='altri-aggiornamenti';
+    /* «until-found»: dove il browser lo permette, «trova nella pagina» cerca anche qui dentro */
+    altri.setAttribute('hidden','until-found');
+    b.type='button';b.className='altro';b.textContent='Mostra gli altri aggiornamenti';
+    b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',altri.id);
+    function apri(){altri.removeAttribute('hidden');b.remove()}
+    altri.addEventListener('beforematch',apri);
+    b.onclick=function(){apri();resto[0].tabIndex=-1;resto[0].focus({preventScroll:true})};
+  })();
+  </script>
 </section>
 
 <!-- ============ CASALMAGGIORE ============ -->
@@ -616,5 +869,68 @@ h2.box.bio{background:var(--arancio)}
   </div>
 </footer>
 
+<script src="gsap.min.js" defer></script>
+<script src="ScrollTrigger.min.js" defer></script>
+<script>
+/* barra: evidenzia la sezione che attraversa la metà dello schermo e la tiene in vista quando la barra scorre */
+(function(){
+  if(!window.IntersectionObserver)return;
+  var ul=document.querySelector('.top nav ul'),fermo=matchMedia('(prefers-reduced-motion:reduce)');
+  var io=new IntersectionObserver(function(v){
+    v.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var a=e.target.id&&ul.querySelector('[href="#'+e.target.id+'"]'),ora=ul.querySelector('[aria-current]');
+      if(a===ora)return;
+      if(ora)ora.removeAttribute('aria-current');
+      if(a)a.setAttribute('aria-current','true');
+      ul.classList.toggle('altrove',!!a&&a!==ul.querySelector('a'));
+      var primo=ul.firstElementChild,x=a&&a.parentNode!==primo?a.parentNode.offsetLeft-primo.offsetWidth-(ul.clientWidth-primo.offsetWidth-a.offsetWidth)/2:0;
+      ul.scrollTo({left:x,behavior:fermo.matches?'auto':'smooth'});
+    });
+  },{rootMargin:'-45% 0px -55% 0px'});
+  document.querySelectorAll('.hero,section.blk').forEach(function(s){io.observe(s)});
+})();
+
+/* linea del tempo di Pozzaglio: si accende scorrendo e si ferma su «siamo qui» */
+addEventListener('DOMContentLoaded',function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',function(){
+    var iter=document.querySelector('.iter'),fatto=iter.querySelector('.fatto'),timer;
+    iter.classList.add('anima');
+    gsap.fromTo('.filo',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:fatto,start:'top 65%',end:'bottom-=22 65%',scrub:true}});
+    iter.querySelectorAll('.tappa').forEach(function(t){
+      ScrollTrigger.create({trigger:t,start:'top+=12 65%',onEnter:function(){t.classList.add('accesa')},onLeaveBack:function(){t.classList.remove('accesa')}});
+    });
+    gsap.fromTo('.here',{scale:.86,rotation:-3},{scale:1,rotation:-3,duration:.5,ease:'back.out(3)',scrollTrigger:{trigger:fatto,start:'bottom-=22 65%',toggleActions:'play none none reverse',
+      onEnter:function(){fatto.classList.add('arrivata')},onLeaveBack:function(){fatto.classList.remove('arrivata')}}});
+    /* le voci delle fonti cambiano l'altezza della pagina: si rifanno i conti */
+    var ro=new ResizeObserver(function(){clearTimeout(timer);timer=setTimeout(function(){ScrollTrigger.refresh()},150)});
+    ro.observe(document.body);
+    return function(){ro.disconnect();clearTimeout(timer);iter.classList.remove('anima')};
+  });
+
+  /* scorrimento morbido solo con mouse e trackpad. Su telefoni e tablet lenis.min.js non si scarica nemmeno */
+  gsap.matchMedia().add('(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine)',function(){
+    var lenis,via;
+    function giro(t){lenis.raf(t*1000)}
+    /* tastiera e barra di scorrimento restano native: fermano la corsa in atto e comandano loro */
+    function ferma(e){if(lenis.isScrolling==='smooth'&&(!e.key||/^(Home|End|Page|Arrow| )/.test(e.key))){lenis.stop();lenis.start()}}
+    /* il link del logo è «#», che Lenis non segue */
+    function cima(e){e.preventDefault();history.pushState(null,'','#');lenis.scrollTo(0)}
+    var logo=document.querySelector('.bar>a');
+    function avvia(){
+      if(via||!window.Lenis)return;
+      lenis=new Lenis({autoRaf:false,anchors:true,allowNestedScroll:true});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(giro);gsap.ticker.lagSmoothing(0);
+      addEventListener('keydown',ferma);addEventListener('pointerdown',ferma);logo.addEventListener('click',cima);
+    }
+    if(window.Lenis)avvia();
+    else{var j=document.createElement('script');j.src='lenis.min.js';j.onload=avvia;document.head.appendChild(j)}
+    return function(){via=true;if(lenis){removeEventListener('keydown',ferma);removeEventListener('pointerdown',ferma);logo.removeEventListener('click',cima);gsap.ticker.remove(giro);lenis.destroy()}};
+  });
+});
+</script>
 </body>
 </html>

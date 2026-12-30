@@ -337,6 +337,56 @@ h2.box.bio{background:var(--arancio)}
   .now .go{font-size:clamp(.92rem,1.2vw,1.05rem);margin-top:1.2rem}
   .now .tag{font-size:clamp(.74rem,.95vw,.85rem)}
 }
+/* da 1000 px: da Pozzaglio a Documenti due colonne uguali su tutto il contenitore. Righe sotto i 70 caratteri */
+@media (min-width:1000px){
+  #pozzaglio,#casalmaggiore,#accumuli,#biometano,#documenti{container-type:inline-size;--vano:4rem;--riga:21em}
+  main>section.blk>*{max-width:none}
+  main>section.blk{padding-bottom:3.5rem}
+  section.blk:not(#post) h2.box{font-size:min(3.8rem,5.2cqw);margin-bottom:2rem}
+  .due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--vano);align-items:start}
+  .due>*{grid-column:1}
+  .due>p{font-size:1.45rem;max-width:var(--riga)}
+  .due>.deadline,.scheda>.facts,.dati,.impronte>.hashes,.catena>.term{grid-column:2;grid-row:1/-1;margin:0}
+  .due>.deadline{margin-right:6px;padding:1.6rem 1.7rem 1.4rem}
+  .deadline .date{font-size:min(5.4rem,7.5cqw)}
+  .deadline p:not([class]){font-size:1.4rem;max-width:var(--riga)}
+  .testa{align-items:baseline;margin-top:4.5rem}
+  #pozzaglio .testa h3{margin:0}
+  .testa>.small{grid-column:2;font-size:1.3rem;margin:0}
+  .testa,.pari,.catena{grid-template-rows:auto}
+  .pari{padding-top:1.5rem}
+  .pari>p+p{grid-column:2}
+  .testa>*,.pari>*,.catena>*{grid-row:1}
+  /* linea del tempo e aggiornamenti: il testo parte dove parte la seconda colonna */
+  #pozzaglio .iter{margin-top:3rem;--sin:calc(50cqw + var(--vano)/2 - var(--rail) - var(--gap))}
+  .iter strong{font-size:2.8rem}
+  .iter p{font-size:1.4rem;max-width:var(--riga)}
+  #pozzaglio .testa+.log{margin-top:2rem}
+  .log li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--vano);font-size:1.4rem}
+  .log li>div{max-width:var(--riga)}
+  .log time{font-size:2.2rem}
+  /* fatti in breve */
+  #casalmaggiore>h3{font-size:2.3rem;margin-top:3.5rem}
+  #casalmaggiore>.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--vano)}
+  .facts li{font-size:1.35rem;padding:1rem 0}
+  .dati h3{font-size:2.3rem;margin:0 0 1rem}
+  .catena{margin-top:2rem}
+  .catena>.term{font-size:clamp(.7rem,1.02vw,.84rem)}
+  .catena pre{padding:.8rem .5rem}
+  .due>.src{font-size:.85rem;max-width:min(100%,60ch);margin-top:1.5rem}
+  .catena>.src{margin-top:0}
+  /* documenti */
+  #documenti>.small{max-width:var(--riga);text-wrap:balance;font-size:1.45rem;margin-bottom:1.6rem}
+  .schede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+  .doc{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:1.6rem 1.7rem 1.3rem}
+  .doc h4{font-size:1.9rem;margin:.5rem 0 .7rem}
+  .doc p{font-size:1.35rem;max-width:var(--riga)}
+  .doc .get{margin-top:auto;padding-top:.6rem}
+  .doc .get a{font-size:1rem}
+  .impronte{margin-top:4rem}
+  .impronte h3{font-size:2.3rem;margin:0 0 .8rem}
+  .impronte>.small{font-size:1.3rem}
+}
 </style>
 </head>
 <body>
@@ -506,6 +556,7 @@ h2.box.bio{background:var(--arancio)}
   <span class="tag dc">Data center</span><span class="tag">VAS · SIVAS 135620</span>
   <h2 class="box" id="h-pozz">Pozzaglio ed Uniti: la variante al PGT e la VAS</h2>
 
+  <div class="due">
   <p>Il Comune sta cambiando il proprio piano urbanistico. Nell'area AT02, quasi 35 ettari a sud di Villanova Alghisi e Brazzuoli, la prima proposta prevedeva la possibilità di un data center. Il 30 ottobre la Giunta ha chiesto di togliere quella categoria dal piano. <b>Un divieto espresso, però, nella scheda dell'area non c'è.</b></p>
   <p>Abbiamo presentato due osservazioni nella valutazione ambientale strategica, <span class="mono">SIVAS 135620</span>: una l'8 settembre e una <b>il 19 dicembre 2026</b>, ultimo giorno utile. Le trovi tutte e due nei <a href="#documenti">documenti</a>.</p>
   <div class="deadline" role="note" aria-label="Prossima data">
@@ -515,9 +566,13 @@ h2.box.bio{background:var(--arancio)}
     <p class="chk">Comune di Pozzaglio ed Uniti, prot. 6771 del 28/12/2026.</p>
   </div>
   <p><a href="https://youtu.be/PrEa8I4OzWU">Guarda il documentario →</a></p>
+  </div>
 
+  <div class="due testa">
   <h3>A che punto siamo</h3>
   <p class="small">La variante parte da tempo fa: il procedimento di redazione è avviato con la deliberazione della Giunta dell'Unione di Comuni Lombarda «Terra di Cascine» <span class="mono">n. 20 del 10 aprile 2019</span>; la valutazione ambientale è avviata più tardi, con la deliberazione <span class="mono">n. 70 del 13 dicembre 2021</span>.</p>
+  </div>
+
   <ol class="iter">
     <!-- Quando si va avanti: le frasi già avvenute stanno in .fatto, una <span class="tappa"> ciascuna; la linea gialla
     finisce sempre in fondo a .fatto, dove c'è «siamo qui». Poi viene la frase di adesso, poi quello che manca. -->
@@ -544,11 +599,16 @@ h2.box.bio{background:var(--arancio)}
       <p>Infine i permessi di costruire e i cantieri.</p>
     </li>
   </ol>
-  <p style="margin-top:1.5rem">La conformità urbanistica è il presupposto dei passaggi successivi: senza, il progetto non procede. Per questo le prescrizioni si scrivono adesso, nella scheda dell'ambito, dove diventano opponibili. Le fasi successive discutono <em>come</em> realizzare una funzione che il piano ha già ammesso, non <em>se</em> ammetterla.</p>
+  <div class="due pari" style="margin-top:1.5rem">
+  <p>La conformità urbanistica è il presupposto dei passaggi successivi: senza, il progetto non procede. Per questo le prescrizioni si scrivono adesso, nella scheda dell'ambito, dove diventano opponibili. Le fasi successive discutono <em>come</em> realizzare una funzione che il piano ha già ammesso, non <em>se</em> ammetterla.</p>
   <p>È il motivo della nostra prima osservazione: il fascicolo della valutazione non contiene dati di potenza, non contiene una stima dei consumi idrici, la tecnologia di raffreddamento non è ancora scelta, nessun elaborato dichiara la quantità di combustibile stoccata e la valutazione previsionale di impatto acustico è rinviata alla fase attuativa. Quei dati arriveranno, ma in una fase in cui l'ammissibilità è già decisa. Tutto questo riguardava il fascicolo di agosto. Il Rapporto Ambientale di novembre non aggiunge questi dati.</p>
+  </div>
 
+  <div class="due testa">
   <h3 id="aggiornamenti">Aggiornamenti</h3>
   <p class="small">Il più recente in cima. Le voci con l'etichetta «verifica» sono controlli nostri: dicono dove abbiamo cercato e cosa non abbiamo trovato.</p>
+  </div>
+
   <ol class="log" reversed>
     <!-- Il più recente in cima. Modello:
     <li><time datetime="2026-10-20">20 ott 2026</time><div>…</div></li>
@@ -731,7 +791,7 @@ h2.box.bio{background:var(--arancio)}
   /* si vedono gli ultimi tre, gli altri si aprono col pulsante. Nell'HTML c'è un elenco solo: basta aggiungere in cima.
   Senza JavaScript si vede tutto */
   (function(){
-    var ol=document.querySelector('#aggiornamenti~.log'),resto=[].slice.call(ol.children,3);
+    var ol=document.querySelector('#pozzaglio>.log'),resto=[].slice.call(ol.children,3);
     if(!resto.length)return;
     var altri=document.createElement('div'),lista=ol.cloneNode(false),b=document.createElement('button');
     resto.forEach(function(l){lista.appendChild(l)});
@@ -753,6 +813,7 @@ h2.box.bio{background:var(--arancio)}
   <span class="tag dc">Data center</span><span class="tag">N.004 · Casalmaggiore</span>
   <h2 class="box" id="h-casal">Casalmaggiore: il piano è approvato</h2>
 
+  <div class="due">
   <p>Il 17 settembre 2026 la Giunta comunale di Casalmaggiore ha adottato il piano attuativo <span class="mono">«RIG. 01»</span> per un data center e un parco fotovoltaico lungo la statale Asolana. Il piano è conforme al PGT: lo adotta e lo approva la Giunta. Le osservazioni si sono chiuse il 22 ottobre.</p>
   <p>Secondo la stampa locale hanno presentato osservazioni, fra gli altri, il gruppo consiliare Casalmaggiore la Tua Città (otto) e il Movimento Vivace e Sostenibile (sei). I firmatari ambientalisti che seguono il caso di Pozzaglio hanno presentato una contestazione formale al piano.</p>
 
@@ -761,6 +822,7 @@ h2.box.bio{background:var(--arancio)}
     <p class="date">10 dicembre<br>2026</p>
     <p>Secondo la stampa locale la Giunta ha approvato il piano con la delibera n. 219. Su 35 osservazioni ne ha respinte 30, accolte 3 e accolte in parte 2.</p>
     <p class="chk">Fonti: La Provincia, 16/12/2026; OglioPoNews, 17/12/2026. Non abbiamo ancora letto la delibera: quando la leggiamo, aggiorniamo questa parte.</p>
+  </div>
   </div>
 
   <h3>Il piano in breve</h3>
@@ -772,6 +834,7 @@ h2.box.bio{background:var(--arancio)}
     <li><span class="k">Al Comune</span><span>Almeno 430.000 € previsti dalla convenzione; di questi, 43.020,95 € sono contributo di costruzione.</span></li>
     <li><span class="k">Chi propone</span><span>CS Casalmaggiore S.r.l. La catena, dalle visure:</span></li>
   </ul>
+  <div class="due catena">
   <div class="term" aria-label="Catena societaria">
     <div class="tb"><span class="dots"><i></i><i></i><i></i></span>visure · Registro Imprese · 24/09 e 14/10/2026</div>
 <pre><span class="d">$</span> catena --da CS-Casalmaggiore
@@ -782,12 +845,14 @@ h2.box.bio{background:var(--arancio)}
 <span class="br"># tutte e tre: Bolzano, corso Italia 27</span></pre>
   </div>
   <p class="src">Delibera di Giunta n. 162 del 17/09/2026; avviso di deposito prot. 21010 del 22/09/2026; norme tecniche, convenzione (art. 12), relazione economica e studio sul traffico del piano RIG.01; visure ordinarie di CS Casalmaggiore S.r.l., Core Stack S.r.l. e Lazzari S.r.l.; art. 14 L.R. 12/2005; OglioPoNews, 26/10/2026; Cremona Sera, 22/10/2026.</p>
+  </div>
 </section>
 
 <!-- ============ ACCUMULI ============ -->
 <section class="blk" id="accumuli" aria-labelledby="h-bess">
   <span class="tag bess">Accumuli</span><span class="tag">N.005 · Castelverde</span>
   <h2 class="box blu" id="h-bess">Castelverde: batterie da 260 MW</h2>
+  <div class="due scheda">
   <p>Un impianto BESS è una grande batteria collegata alla rete: si carica quando c'è energia in abbondanza e la restituisce quando la domanda sale. Quello di Castelverde è autorizzato dal Ministero dell'ambiente dal 24 settembre 2026.</p>
   <ul class="facts">
     <li><span class="k">Dove</span><span>Frazione Costa Sant'Abramo, su 59.000 m² di terreno agricolo.</span></li>
@@ -798,13 +863,16 @@ h2.box.bio{background:var(--arancio)}
   </ul>
   <p class="src">Decreto MASE n. 266 del 24/09/2026 con allegati; Gazzetta Ufficiale, parte II, n. 113 del 01/10/2026; art. 31 D.L. 77/2021; visure del Registro Imprese.</p>
   <p><a href="https://www.instagram.com/sottotensione.cr/p/DfCdSyuCJ2e/">Il post completo →</a></p>
+  </div>
 </section>
 
 <!-- ============ BIOMETANO ============ -->
 <section class="blk" id="biometano" aria-labelledby="h-bio">
   <span class="tag bio">Biometano</span><span class="tag">N.006 · N.007</span>
   <h2 class="box bio" id="h-bio">Biometano: 59 impianti in 41 comuni</h2>
+  <div class="due scheda">
   <p>Sono gli impianti della provincia di Cremona ammessi ai fondi PNRR. Nelle graduatorie occupano 62 posizioni: 50 sono riconversioni di impianti a biogas, 12 sono nuove costruzioni.</p>
+  <div class="dati">
   <h3>L'impianto autorizzato a Pozzaglio</h3>
   <ul class="facts">
     <li><span class="k">Quanto</span><span>Fino a <b>38.000 tonnellate</b> di reflui, sottoprodotti e insilati all'anno, per circa 4,5 milioni di metri cubi di biometano.</span></li>
@@ -812,14 +880,17 @@ h2.box.bio{background:var(--arancio)}
     <li><span class="k">Acqua</span><span>Un pozzo: quasi 22 milioni di litri il primo anno, circa 3,5 milioni negli anni successivi.</span></li>
     <li><span class="k">Chi c'è dietro</span><span>Pozzaglio Biometano, controllata da Fiamma Verde S.r.l. In cima alla catena c'è il fondo spagnolo Asterion Industrial Infra Fund III.</span></li>
   </ul>
+  </div>
   <p class="src">Graduatorie GSE, D.M. 15/09/2022, PNRR M2C2 1.4, conteggio nostro; Provincia di Cremona, decreto n. 456 del 04/10/2022 con tre proroghe e decreto n. 426 del 21/07/2025 sul pozzo; visure e bilanci delle società.</p>
   <p><a href="https://www.instagram.com/sottotensione.cr/p/Dfzis1biAZT/">Il post su Pozzaglio →</a><br><a href="https://www.instagram.com/sottotensione.cr/p/DfSoYM9iFqe/">Il post sulla provincia →</a></p>
+  </div>
 </section>
 
 <!-- ============ DOCUMENTI ============ -->
 <section class="blk" id="documenti" aria-labelledby="h-doc">
   <h2 class="box" id="h-doc">Documenti</h2>
   <p class="small">Da scaricare e usare. Ogni PDF ha la sua impronta, in fondo alla sezione.</p>
+  <div class="schede">
   <div class="doc">
     <span class="tag dc">Pozzaglio ed Uniti · 19 dicembre 2026</span>
     <h4>La nostra osservazione sugli elaborati di novembre</h4>
@@ -847,7 +918,9 @@ h2.box.bio{background:var(--arancio)}
     <p>Una pagina, scritta per la VAS di Pozzaglio ed Uniti. Il termine del 18 settembre e quello del 19 dicembre 2026 sono scaduti. Il metodo servirà di nuovo dopo l'adozione in Consiglio comunale, quando si riapriranno le osservazioni.</p>
     <p class="get"><a href="guida-osservazione-dieci-minuti.pdf">Scarica la guida (PDF) ↓</a></p>
   </div>
+  </div>
 
+  <div class="due impronte">
   <h3 id="impronte">Controllare che i file siano integri</h3>
   <p class="small">Ogni file ha un'impronta SHA-256: se il file che hai scaricato dà la stessa sequenza, è identico a quello pubblicato qui. L'elenco è anche in <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
   <dl class="hashes">
@@ -857,6 +930,7 @@ h2.box.bio{background:var(--arancio)}
     <div><dt>osservazione-vas-135620-dicembre-2026-pubblica.pdf</dt><dd>94c61847b1c44b04e0f20a5c0dfacd9c47df6751ff4dbf02c81a57b373afa2ae</dd></div>
   </dl>
   <p class="small">Su Windows: <code>certutil -hashfile nomefile.pdf SHA256</code>. Su Mac e Linux: <code>shasum -a 256 nomefile.pdf</code>.</p>
+  </div>
 </section>
 
 </main>
